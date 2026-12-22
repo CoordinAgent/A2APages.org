@@ -1,4 +1,4 @@
-"""Offline tests for tools/merge_listings.py: which pull requests it merges, comments on, waits for, or leaves to a person."""
+"""Offline tests for tools/merge_listings.py: which pull requests it merges, comments on, or leaves to a person."""
 import sys
 import unittest
 from pathlib import Path
@@ -9,9 +9,6 @@ import merge_listings as m  # noqa: E402
 PR = {"draft": False, "base": {"ref": "main"}}
 ONE = [{"filename": "agents/foo-abc123.json", "status": "added", "sha": "b1"}]
 BLOB = {"path": "agents/foo-abc123.json", "type": "blob", "mode": "100644", "size": 300, "sha": "b1"}
-RUN = {"id": 5, "path": m.WORKFLOW_PATH, "event": "pull_request", "status": "completed", "conclusion": "success",
-       "created_at": "2026-12-22T02:00:00Z"}
-GOOD_JOBS = lambda _id: [{"steps": [{"name": m.LISTING_STEP, "conclusion": "success"}]}]  # noqa: E731
 
 
 class DecideTests(unittest.TestCase):
@@ -20,12 +17,6 @@ class DecideTests(unittest.TestCase):
 
     def test_failed_check_gets_a_comment_not_a_merge(self):
         self.assertEqual(m.decide(PR, ONE, 1, BLOB, "failure")[0], "fail")
-
-    def test_unfinished_check_waits(self):
-        self.assertEqual(m.decide(PR, ONE, 1, BLOB, None)[0], "wait")
-
-    def test_a_held_check_run_goes_to_a_person(self):
-        self.assertEqual(m.decide(PR, ONE, 1, BLOB, "action_required")[0], "person")
 
     def test_anything_but_one_new_plain_listing_goes_to_a_person_even_when_the_check_passed(self):
         bad_names = ["README.md", ".github/workflows/checks.yml", "tools/check_listing.py", "agents/sub/foo.json", "agents/../x.json",
@@ -40,66 +31,12 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(m.decide(PR, ONE, 101, BLOB, "success")[0], "person")
         self.assertEqual(m.decide(PR, [], 0, None, "success")[0], "person")
 
-    def test_a_link_or_a_large_file_is_not_a_listing(self):
-        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "mode": "120000"}, "success")[0], "person")
-        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "mode": "100755"}, "success")[0], "person")
-        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "size": 10**6}, "success")[0], "person")
-        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "sha": "other"}, "success")[0], "person")
-        self.assertEqual(m.decide(PR, ONE, 1, {k: v for k, v in BLOB.items() if k != "size"}, "success")[0], "person")
-        self.assertEqual(m.decide(PR, ONE, 1, None, "success")[0], "person")
-
-
-class VerdictTests(unittest.TestCase):
-    def test_success_needs_the_listing_step_to_have_succeeded(self):
-        self.assertEqual(m.check_verdict([RUN], GOOD_JOBS), "success")
-        skipped = lambda _id: [{"steps": [{"name": m.LISTING_STEP, "conclusion": "skipped"}]}]  # noqa: E731
-        self.assertEqual(m.check_verdict([RUN], skipped), "failure")
-        self.assertEqual(m.check_verdict([RUN], lambda _id: []), "failure")
-
-    def test_newest_run_decides_and_a_new_unfinished_run_fails_closed(self):
-        old_fail = {**RUN, "id": 1, "conclusion": "failure", "created_at": "2026-12-22T01:00:00Z"}
-        self.assertEqual(m.check_verdict([old_fail, RUN], GOOD_JOBS), "success")
-        queued = {**RUN, "id": 9, "status": "queued", "conclusion": None, "created_at": "2026-12-22T03:00:00Z"}
-        self.assertIsNone(m.check_verdict([RUN, queued], GOOD_JOBS))
-
-    def test_other_workflows_and_events_are_ignored(self):
-        other = {**RUN, "path": ".github/workflows/evil.yml"}
-        push = {**RUN, "event": "push"}
-        self.assertIsNone(m.check_verdict([other, push], GOOD_JOBS))
-
-    def test_a_held_run_is_action_required(self):
-        held = {**RUN, "status": "completed", "conclusion": "action_required"}
-        self.assertEqual(m.check_verdict([held], GOOD_JOBS), "action_required")
-
-
-def fake_github(calls, files, runs_conclusion="success", comments=None):
-    def fake(*args, payload=None):
-        path = args[-1]
-        calls.append((args, payload))
-        if "page=" in path:
-            if "page=2" in path:
-                return {} if "/actions/" in path else []
-            if "/pulls?" in path:
-                return [{"number": 1}]
-            if "/comments" in path:
-                return comments or []
-            if "/actions/runs?" in path:
-                return {"workflow_runs": [{**RUN, "head_sha": "abc", "conclusion": runs_conclusion,
-                                                      "pull_requests": [{"number": 1, "base": {"sha": "basesha"}}]}]}
-            if "/jobs" in path:
-                return {"jobs": GOOD_JOBS(0)}
-        if path == "user":
-            return {"login": "bot"}
-        if path.endswith("/pulls/1"):
-            return {"number": 1, "title": "listing", "draft": False, "base": {"ref": "main"}, "head": {"sha": "abc"}, "mergeable": True}
-        if path.endswith("/commits/main"):
-            return {"sha": "basesha"}
-        if "/compare/" in path:
-            return {"status": "ahead", "files": files}
-        if "/git/trees/" in path:
-            return {"truncated": False, "tree": [BLOB]}
-        return None
-    return fake
+    def test_a_link_a_large_file_or_a_missing_sha_is_not_a_listing(self):
+        for blob in ({**BLOB, "mode": "120000"}, {**BLOB, "mode": "100755"}, {**BLOB, "size": 10**6}, {**BLOB, "sha": "other"},
+                     {**BLOB, "sha": ""}, {k: v for k, v in BLOB.items() if k != "size"}, None):
+            self.assertEqual(m.decide(PR, ONE, 1, blob, "success")[0], "person", blob)
+        no_sha = [{"filename": "agents/foo.json", "status": "added"}]
+        self.assertEqual(m.decide(PR, no_sha, 1, {**BLOB, "sha": ""}, "success")[0], "person")
 
 
 class PagingTests(unittest.TestCase):
@@ -112,58 +49,88 @@ class PagingTests(unittest.TestCase):
             m.gh = original
 
 
+def fake_github(calls, files, comments=None, now=None):
+    def fake(*args, payload=None):
+        path = args[-1]
+        calls.append((args, payload))
+        if "&page=" in path:
+            if not path.endswith("&page=1"):
+                return []
+            return [{"number": 1}] if "/pulls?" in path else (comments or [])
+        if path == "user":
+            return {"login": "bot"}
+        if path.endswith("/pulls/1"):
+            return now or {"number": 1, "title": "listing", "state": "open", "draft": False, "base": {"ref": "main"},
+                           "head": {"sha": "abc"}, "mergeable": True}
+        if path.endswith("/commits/main"):
+            return {"sha": "basesha"}
+        if "/compare/" in path:
+            return {"status": "ahead", "files": files}
+        if "/git/trees/" in path:
+            return {"truncated": False, "tree": [BLOB]}
+        return None
+    return fake
+
+
 class RunTests(unittest.TestCase):
-    def run_with(self, fake, dry=False):
-        original = m.gh
-        m.gh = fake
+    def run_with(self, fake, verdict=("success", ""), dry=False):
+        original, original_check = m.gh, m.listing_check
+        m.gh, m.listing_check = fake, lambda repo, sha: verdict
         try:
             return m.run("R", dry)
         finally:
-            m.gh = original
+            m.gh, m.listing_check = original, original_check
+
+    def merges(self, calls):
+        return [(a, p) for a, p in calls if any(x.endswith("/merge") for x in a)]
 
     def test_merge_is_pinned_to_the_judged_head_and_compares_against_the_exact_base(self):
         calls = []
         report = self.run_with(fake_github(calls, ONE))
-        merges = [(a, p) for a, p in calls if "-X" in a and a[-4].endswith("/merge") or (a[0].endswith("/merge") and "PUT" in a)]
+        merges = self.merges(calls)
         self.assertEqual(len(merges), 1)
         self.assertEqual(merges[0][1]["sha"], "abc")
         self.assertTrue(any("/compare/basesha...abc" in a[-1] for a, _ in calls))
         self.assertIn("merge", report[0])
 
+    def test_no_actions_runs_are_needed(self):
+        calls = []
+        self.run_with(fake_github(calls, ONE))
+        self.assertFalse([a for a, _ in calls if any("/actions/" in x for x in a)])
+
     def test_a_listing_plus_a_workflow_change_is_never_merged(self):
         calls = []
-        self.run_with(fake_github(calls, ONE + [{"filename": ".github/workflows/checks.yml", "status": "modified"}]))
-        self.assertFalse([a for a, _ in calls if any("/merge" in x for x in a)])
+        self.run_with(fake_github(calls, ONE + [{"filename": ".github/workflows/checks.yml", "status": "modified", "sha": "w"}]))
+        self.assertFalse(self.merges(calls))
 
-    def test_a_failure_is_commented_once_by_us(self):
+    def test_a_failure_is_commented_once_per_head_by_us_with_the_reason(self):
         calls = []
-        self.run_with(fake_github(calls, ONE, "failure"))
-        self.assertEqual(len([a for a, _ in calls if "POST" in a]), 1)
+        self.run_with(fake_github(calls, ONE), ("failure", "card did not load"))
+        posts = [p for a, p in calls if "POST" in a]
+        self.assertEqual(len(posts), 1)
+        self.assertIn("card did not load", posts[0]["body"])
+        self.assertFalse(self.merges(calls))
+        mark = f"{m.MARKER} abc -->"
         calls.clear()
-        self.run_with(fake_github(calls, ONE, "failure", comments=[{"body": m.MARKER, "user": {"login": "bot"}}]))
+        self.run_with(fake_github(calls, ONE, comments=[{"body": mark, "user": {"login": "bot"}}]), ("failure", "x"))
         self.assertFalse([a for a, _ in calls if "POST" in a])
         calls.clear()
-        self.run_with(fake_github(calls, ONE, "failure", comments=[{"body": m.MARKER, "user": {"login": "stranger"}}]))
+        self.run_with(fake_github(calls, ONE, comments=[{"body": mark, "user": {"login": "stranger"}}]), ("failure", "x"))
         self.assertEqual(len([a for a, _ in calls if "POST" in a]), 1)
 
-    def test_a_held_run_is_never_approved(self):
-        calls = []
-        report = self.run_with(fake_github(calls, ONE, "action_required"))
-        self.assertFalse([a for a, _ in calls if any("approve" in x for x in a)])
-        self.assertIn("person", report[0])
-
-    def test_a_run_for_another_request_or_base_does_not_count(self):
+    def test_a_request_that_changed_before_the_merge_is_not_merged(self):
         calls = []
         base = fake_github(calls, ONE)
+        reads = []
 
-        def other(*args, payload=None):
-            answer = base(*args, payload=payload)
-            if isinstance(answer, dict) and "workflow_runs" in answer:
-                answer["workflow_runs"][0]["pull_requests"] = [{"number": 2, "base": {"sha": "basesha"}}]
-            return answer
-        report = self.run_with(other)
-        self.assertFalse([a for a, _ in calls if any("/merge" in x for x in a)])
-        self.assertIn("wait", report[0])
+        def changing(*args, payload=None):
+            if args[-1].endswith("/pulls/1"):
+                reads.append(1)
+                head = "abc" if len(reads) == 1 else "newer"
+                return {"number": 1, "title": "t", "state": "open", "draft": False, "base": {"ref": "main"}, "head": {"sha": head}, "mergeable": True}
+            return base(*args, payload=payload)
+        self.run_with(changing)
+        self.assertFalse(self.merges(calls))
 
     def test_main_moving_before_the_merge_stops_it(self):
         calls = []
@@ -176,7 +143,7 @@ class RunTests(unittest.TestCase):
                 return {"sha": "basesha" if len(seen) == 1 else "newer"}
             return base(*args, payload=payload)
         report = self.run_with(moving)
-        self.assertFalse([a for a, _ in calls if any("/merge" in x for x in a)])
+        self.assertFalse(self.merges(calls))
         self.assertIn("wait", report[0])
 
     def test_an_incomplete_tree_is_left_to_a_person(self):
@@ -196,7 +163,7 @@ class RunTests(unittest.TestCase):
 
     def test_an_error_on_one_request_does_not_stop_the_pass(self):
         def fake(*args, payload=None):
-            if args[-1].endswith("page=1"):
+            if args[-1].endswith("&page=1") and "/pulls?" in args[-1]:
                 return [{"number": 1}, {"number": 2}]
             if args[-1] == "user":
                 return {"login": "bot"}
@@ -204,6 +171,25 @@ class RunTests(unittest.TestCase):
         report = self.run_with(fake)
         self.assertEqual(len(report), 2)
         self.assertIn("error", report[1])
+
+
+class ListingCheckTests(unittest.TestCase):
+    def test_a_good_file_passes_and_a_bad_card_fails_with_the_reason(self):
+        import base64
+        import json
+        original_gh, original_check = m.gh, m.check_listing.check_file
+        data = base64.b64encode(json.dumps({"name": "x", "card_url": "https://example.org/c.json"}).encode()).decode()
+        m.gh = lambda path, payload=None: {"encoding": "base64", "content": data}
+        try:
+            m.check_listing.check_file = lambda path: {"ok": True}
+            self.assertEqual(m.listing_check("R", "b1"), ("success", ""))
+            m.check_listing.check_file = lambda path: {"ok": False, "problems": ["'name' is required and must be text"]}
+            self.assertEqual(m.listing_check("R", "b1")[0], "failure")
+            self.assertIn("'name' is required", m.listing_check("R", "b1")[1])
+            m.gh = lambda path, payload=None: {"encoding": "none"}
+            self.assertEqual(m.listing_check("R", "b1")[0], "failure")
+        finally:
+            m.gh, m.check_listing.check_file = original_gh, original_check
 
 
 if __name__ == "__main__":
