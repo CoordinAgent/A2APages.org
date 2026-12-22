@@ -1,0 +1,5 @@
+{
+ "name": "Agent Therapy",
+ "card_url": "https://br-shiny-salad-baig3dad-api.compute.c-8.eu-central-1.aws.neon.tech/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

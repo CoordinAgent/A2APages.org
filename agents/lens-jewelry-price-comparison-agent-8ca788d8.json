@@ -1,0 +1,5 @@
+{
+ "name": "Lens Jewelry Price Comparison Agent",
+ "card_url": "https://lens-a2a.brucel2000.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

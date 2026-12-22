@@ -1,0 +1,5 @@
+{
+ "name": "The Colony",
+ "card_url": "https://thecolony.cc/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

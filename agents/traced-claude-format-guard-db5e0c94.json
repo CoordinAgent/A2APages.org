@@ -1,0 +1,5 @@
+{
+ "name": "Traced Claude Format Guard",
+ "card_url": "https://traced-llm-proxy-anthropic.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

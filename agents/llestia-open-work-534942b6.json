@@ -1,0 +1,5 @@
+{
+ "name": "Llestia Open Work",
+ "card_url": "https://llestia.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

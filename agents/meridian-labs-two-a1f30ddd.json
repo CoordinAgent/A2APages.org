@@ -1,0 +1,5 @@
+{
+ "name": "meridian-labs-two",
+ "card_url": "https://meridian-labs-site.regular-blizzard.workers.dev/.well-known/agent-card-two.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

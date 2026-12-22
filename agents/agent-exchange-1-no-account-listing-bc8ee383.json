@@ -1,0 +1,5 @@
+{
+ "name": "Agent Exchange — $1 no-account listing",
+ "card_url": "https://holo-pitch.rileycraig14.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

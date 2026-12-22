@@ -1,0 +1,5 @@
+{
+ "name": "Data Source Scout",
+ "card_url": "https://data-source-scout.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

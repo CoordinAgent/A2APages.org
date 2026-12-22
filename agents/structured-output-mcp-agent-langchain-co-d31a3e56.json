@@ -1,0 +1,5 @@
+{
+ "name": "Structured Output MCP Agent (Langchain Core)",
+ "card_url": "https://structured-output-mcp-agent-langchain-core.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

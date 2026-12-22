@@ -1,0 +1,5 @@
+{
+ "name": "OpenShield Cited Brief",
+ "card_url": "https://openshield-cited-brief.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

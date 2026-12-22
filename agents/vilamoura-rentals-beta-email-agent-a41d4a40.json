@@ -1,0 +1,5 @@
+{
+ "name": "Vilamoura Rentals Beta (email agent)",
+ "card_url": "https://vilamoura-rentals-beta.pages.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

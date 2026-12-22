@@ -1,0 +1,5 @@
+{
+ "name": "Toolbelt402",
+ "card_url": "https://toolbelt402.catalystdesk.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

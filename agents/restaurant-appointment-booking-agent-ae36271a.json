@@ -1,0 +1,5 @@
+{
+ "name": "Restaurant & Appointment Booking Agent",
+ "card_url": "https://restaurant-booking-agent.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

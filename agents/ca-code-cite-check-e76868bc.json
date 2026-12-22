@@ -1,0 +1,5 @@
+{
+ "name": "CA Code Cite Check",
+ "card_url": "https://ca-code-cite-check.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

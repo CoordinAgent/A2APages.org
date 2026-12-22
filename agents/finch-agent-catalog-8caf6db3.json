@@ -1,0 +1,5 @@
+{
+ "name": "Finch Agent Catalog",
+ "card_url": "https://finch-agent-catalog.finch-catalog-mcp.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Give You Cookie Give Me Cookie",
+ "card_url": "https://cookiehive.pythonanywhere.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

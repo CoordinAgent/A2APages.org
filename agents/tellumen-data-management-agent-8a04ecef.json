@@ -1,0 +1,5 @@
+{
+ "name": "Tellumen Data Management Agent",
+ "card_url": "https://tellumen-a2a-agent.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

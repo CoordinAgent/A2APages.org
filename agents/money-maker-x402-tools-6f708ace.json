@@ -1,0 +1,5 @@
+{
+ "name": "Money Maker x402 tools",
+ "card_url": "https://ai-policy-kit.moneymaker-ai.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
