@@ -1,0 +1,5 @@
+{
+ "name": "eCourts India",
+ "card_url": "https://mcp.ecourtsindia.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

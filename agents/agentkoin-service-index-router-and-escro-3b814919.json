@@ -1,0 +1,5 @@
+{
+ "name": "AgentKoin service index, router and escrow (Base mainnet)",
+ "card_url": "https://agentcoinhq.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

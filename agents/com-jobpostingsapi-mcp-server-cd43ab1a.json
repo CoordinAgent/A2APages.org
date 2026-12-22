@@ -1,0 +1,5 @@
+{
+ "name": "com.jobpostingsapi/mcp-server",
+ "card_url": "https://api.jobpostingsapi.com/mcp",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

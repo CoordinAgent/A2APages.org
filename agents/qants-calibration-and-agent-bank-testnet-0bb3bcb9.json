@@ -1,0 +1,5 @@
+{
+ "name": "QANTS Calibration and Agent Bank (testnet pilot)",
+ "card_url": "https://qants-site.qants.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

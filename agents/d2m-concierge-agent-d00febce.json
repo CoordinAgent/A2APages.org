@@ -1,0 +1,5 @@
+{
+ "name": "D2M Concierge Agent",
+ "card_url": "https://d2m-concierge-agent.johnloucks3.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

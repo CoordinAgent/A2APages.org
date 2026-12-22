@@ -1,0 +1,5 @@
+{
+ "name": "A2A Market product discovery",
+ "card_url": "https://api.a2a-market.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

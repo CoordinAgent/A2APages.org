@@ -1,0 +1,5 @@
+{
+ "name": "markedet",
+ "card_url": "https://markedet.bitbucket.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

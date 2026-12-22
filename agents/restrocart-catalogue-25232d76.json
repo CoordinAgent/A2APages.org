@@ -1,0 +1,5 @@
+{
+ "name": "restrocart-catalogue",
+ "card_url": "https://restrocart.com/.well-known/mcp.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

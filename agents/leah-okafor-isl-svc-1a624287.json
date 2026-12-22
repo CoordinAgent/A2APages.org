@@ -1,0 +1,5 @@
+{
+ "name": "leah-okafor-isl.svc",
+ "card_url": "https://isl-leah-science.faithnet.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

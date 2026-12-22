@@ -1,0 +1,5 @@
+{
+ "name": "OCTA / VALLEC x402 Data API",
+ "card_url": "https://octa-x402-api.bmizku.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

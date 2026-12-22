@@ -1,0 +1,5 @@
+{
+ "name": "MoneyTools Agent Guide — x402 precheck",
+ "card_url": "https://api.moneytools.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

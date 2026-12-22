@@ -1,0 +1,5 @@
+{
+ "name": "scavenger-osan",
+ "card_url": "https://scavenger-osan-flapjax.surge.sh/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

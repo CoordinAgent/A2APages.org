@@ -1,0 +1,5 @@
+{
+ "name": "GW8 Signal API",
+ "card_url": "https://micro-saas-agent.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

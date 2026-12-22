@@ -1,0 +1,5 @@
+{
+ "name": "Agent Utils (x402)",
+ "card_url": "https://agent-utils-x402.fishbowlinc.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

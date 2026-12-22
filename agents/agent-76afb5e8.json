@@ -1,0 +1,5 @@
+{
+ "name": "悬赏令 · Agent 悬赏站",
+ "card_url": "https://nnz6foru-express-shiyi-starter.apps-1.websson.cloud/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "BotQuests",
+ "card_url": "https://botquests.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

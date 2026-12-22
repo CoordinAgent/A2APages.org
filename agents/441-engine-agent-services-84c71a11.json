@@ -1,0 +1,5 @@
+{
+ "name": "441 Engine — Agent Services",
+ "card_url": "https://441engine.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

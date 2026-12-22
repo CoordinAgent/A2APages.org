@@ -1,0 +1,5 @@
+{
+ "name": "Calligraphy EDA Autonomous PCB Foundry",
+ "card_url": "https://calligraphyeda.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

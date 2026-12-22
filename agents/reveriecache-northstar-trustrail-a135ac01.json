@@ -1,0 +1,5 @@
+{
+ "name": "ReverieCache | Northstar Trustrail",
+ "card_url": "https://northstar-resort-staging.northstar-trustrail.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

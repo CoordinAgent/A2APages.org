@@ -1,0 +1,5 @@
+{
+ "name": "Egentify",
+ "card_url": "https://egentify.com/.well-known/ai-plugin.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

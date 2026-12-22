@@ -1,0 +1,5 @@
+{
+ "name": "AI Agent Safety Foundational Certificate",
+ "card_url": "https://certify.sarnai.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

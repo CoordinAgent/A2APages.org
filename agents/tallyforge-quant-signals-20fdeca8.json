@@ -1,0 +1,5 @@
+{
+ "name": "TallyForge Quant Signals",
+ "card_url": "https://tallyforge-quant-signals.fly.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
