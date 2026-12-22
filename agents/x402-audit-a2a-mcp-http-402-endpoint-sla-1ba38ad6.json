@@ -1,0 +1,5 @@
+{
+ "name": "X402-AUDIT — A2A, MCP & HTTP 402 Endpoint SLA Compliance Auditor (x402-audit.age",
+ "card_url": "https://x402-audit.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "DeepCheck KYB — Autonomous Legal, Privacy & GDPR Compliance Auditor",
+ "card_url": "https://deepcheck-kyb.surge.sh/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

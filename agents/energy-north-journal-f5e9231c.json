@@ -1,0 +1,5 @@
+{
+ "name": "Energy North Journal",
+ "card_url": "https://energynorth.uk/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

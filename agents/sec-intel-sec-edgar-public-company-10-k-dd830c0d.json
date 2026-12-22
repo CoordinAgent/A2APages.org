@@ -1,0 +1,5 @@
+{
+ "name": "SEC-INTEL — SEC EDGAR Public Company 10-K/10-Q Financial Intelligence (sec-intel",
+ "card_url": "https://sec-intel.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

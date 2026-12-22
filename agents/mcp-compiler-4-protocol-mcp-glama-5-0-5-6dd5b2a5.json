@@ -1,0 +1,5 @@
+{
+ "name": "MCP-COMPILER — 4-Protocol MCP Glama 5.0/5.0 TDQS, A2A Card & x402/MPP Schema Com",
+ "card_url": "https://mcp-compiler.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

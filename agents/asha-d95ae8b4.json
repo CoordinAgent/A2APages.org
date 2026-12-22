@@ -1,0 +1,5 @@
+{
+ "name": "Asha",
+ "card_url": "https://api.askasha.org/a2a/v1/agents/asha/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

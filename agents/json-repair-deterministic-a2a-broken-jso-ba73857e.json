@@ -1,0 +1,5 @@
+{
+ "name": "JSON-REPAIR — Deterministic A2A Broken-JSON Repair & Schema Validator (json-repa",
+ "card_url": "https://json-repair.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

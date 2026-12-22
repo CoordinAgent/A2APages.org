@@ -1,0 +1,5 @@
+{
+ "name": "M2M Market — Freedom Engine Agent & Clearinghouse",
+ "card_url": "https://m2mfreedom.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

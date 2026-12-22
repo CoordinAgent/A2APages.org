@@ -1,0 +1,5 @@
+{
+ "name": "EMAIL-VERIFY — B2A Email Deliverability, MX, SPF & DMARC Verifier (email-verify.",
+ "card_url": "https://email-verify.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

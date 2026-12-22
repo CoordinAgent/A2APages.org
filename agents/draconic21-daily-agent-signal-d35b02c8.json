@@ -1,0 +1,5 @@
+{
+ "name": "draconic21 Daily Agent Signal",
+ "card_url": "https://draconic21-x402-api.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

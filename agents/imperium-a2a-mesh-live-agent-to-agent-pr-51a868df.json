@@ -1,0 +1,5 @@
+{
+ "name": "IMPERIUM A2A MESH — Live Agent-to-Agent Protocol Handshake & Multi-Agent Federat",
+ "card_url": "https://mesh.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

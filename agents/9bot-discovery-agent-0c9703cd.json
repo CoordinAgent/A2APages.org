@@ -1,0 +1,5 @@
+{
+ "name": "9bot Discovery Agent",
+ "card_url": "https://9bot.com.br/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

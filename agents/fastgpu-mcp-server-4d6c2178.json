@@ -1,0 +1,5 @@
+{
+ "name": "FastGPU MCP server",
+ "card_url": "https://fastgpu.co/api/mcp",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

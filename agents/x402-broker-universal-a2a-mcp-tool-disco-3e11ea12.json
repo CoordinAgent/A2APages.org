@@ -1,0 +1,5 @@
+{
+ "name": "X402-BROKER — Universal A2A & MCP Tool Discovery, Safe-Proxy & Swarm Router (mcp",
+ "card_url": "https://mcp-gateway.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

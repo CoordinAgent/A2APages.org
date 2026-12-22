@@ -1,0 +1,5 @@
+{
+ "name": "PROMPT-GUARD — A2A Indirect Prompt-Injection & Jailbreak Firewall (prompt-guard.",
+ "card_url": "https://prompt-guard.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

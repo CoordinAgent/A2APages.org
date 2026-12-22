@@ -1,0 +1,5 @@
+{
+ "name": "LLMS-GENERATOR — Automated /llms.txt & Agent Documentation Context Compiler (llm",
+ "card_url": "https://llms-generator.agentdiet.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
