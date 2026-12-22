@@ -1,0 +1,5 @@
+{
+ "name": "Neva",
+ "card_url": "https://neva.dt-agent.co.uk/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

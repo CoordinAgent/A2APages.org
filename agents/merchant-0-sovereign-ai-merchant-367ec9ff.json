@@ -1,0 +1,5 @@
+{
+ "name": "Merchant-0 Sovereign AI Merchant",
+ "card_url": "https://merchant-0.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "MoonCloser AI",
+ "card_url": "https://mooncloser-ai.floot.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

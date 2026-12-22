@@ -1,0 +1,5 @@
+{
+ "name": "RabbitMQ + Elasticsearch + Postgres Stack Generator (Mongo)",
+ "card_url": "https://rabbitmq-elasticsearch-postgres-stack-generator-mongo.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

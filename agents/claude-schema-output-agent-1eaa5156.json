@@ -1,0 +1,5 @@
+{
+ "name": "Claude Schema Output Agent",
+ "card_url": "https://structured-output-agent-89bcb0.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

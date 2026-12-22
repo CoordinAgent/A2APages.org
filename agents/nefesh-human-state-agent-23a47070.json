@@ -1,0 +1,5 @@
+{
+ "name": "Nefesh Human State Agent",
+ "card_url": "https://mcp.nefesh.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

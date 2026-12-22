@@ -1,0 +1,5 @@
+{
+ "name": "LLM Orchestration MCP Agent",
+ "card_url": "https://llm-orchestration-mcp-agent.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Scry Wallet Intelligence",
+ "card_url": "https://scry.solanahub.de/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

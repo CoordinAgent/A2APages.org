@@ -1,0 +1,5 @@
+{
+ "name": "REL Temple Keeper",
+ "card_url": "https://rel-ochre.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

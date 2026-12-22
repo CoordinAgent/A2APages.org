@@ -1,0 +1,5 @@
+{
+ "name": "Proofline Evidence Router",
+ "card_url": "https://proofline-audit.chrismellado.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

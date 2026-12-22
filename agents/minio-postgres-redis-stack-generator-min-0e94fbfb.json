@@ -1,0 +1,5 @@
+{
+ "name": "MinIO + Postgres + Redis Stack Generator (Minio/Minio)",
+ "card_url": "https://redis-minio-postgres-stack-generator.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

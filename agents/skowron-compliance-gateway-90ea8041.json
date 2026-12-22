@@ -1,0 +1,5 @@
+{
+ "name": "Skowron Compliance Gateway",
+ "card_url": "https://skowron-compliance-gateway.mattskowronis.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

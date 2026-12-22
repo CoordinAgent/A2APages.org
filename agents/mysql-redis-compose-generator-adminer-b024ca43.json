@@ -1,0 +1,5 @@
+{
+ "name": "MySQL + Redis Compose Generator (Adminer)",
+ "card_url": "https://mysql-redis-compose-generator-adminer.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

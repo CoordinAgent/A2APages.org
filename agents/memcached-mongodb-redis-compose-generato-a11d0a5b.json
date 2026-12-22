@@ -1,0 +1,5 @@
+{
+ "name": "Memcached + MongoDB + Redis Compose Generator",
+ "card_url": "https://memcached-mongodb-redis-compose-generator.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

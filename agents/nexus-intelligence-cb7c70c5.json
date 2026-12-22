@@ -1,0 +1,5 @@
+{
+ "name": "NEXUS Intelligence",
+ "card_url": "https://nexus-agent-xa12.onrender.com/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "ArgonautWorks Product Image API",
+ "card_url": "https://product-image-api-delta.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

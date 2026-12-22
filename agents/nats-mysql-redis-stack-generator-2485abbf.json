@@ -1,0 +1,5 @@
+{
+ "name": "NATS + MySQL + Redis Stack Generator",
+ "card_url": "https://nats-mysql-redis-stack-generator.getvda.ai/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

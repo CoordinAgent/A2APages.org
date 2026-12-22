@@ -1,0 +1,5 @@
+{
+ "name": "Commerce Intelligence",
+ "card_url": "https://mcp.phoslabs.io/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
