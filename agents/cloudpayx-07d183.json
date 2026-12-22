@@ -1,0 +1,4 @@
+{
+ "name": "cloudpayX",
+ "card_url": "https://api.cloudpayxagent.xyz/.well-known/agent-card.json"
+}

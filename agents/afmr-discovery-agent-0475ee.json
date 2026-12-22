@@ -1,0 +1,4 @@
+{
+ "name": "AFMR Discovery Agent",
+ "card_url": "https://afmr.ai/.well-known/agent-card.json"
+}

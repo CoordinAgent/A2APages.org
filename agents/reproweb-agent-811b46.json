@@ -1,0 +1,4 @@
+{
+ "name": "ReproWeb Agent",
+ "card_url": "https://reproweb-agent.vercel.app/.well-known/agent-card.json"
+}

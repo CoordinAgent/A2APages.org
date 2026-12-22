@@ -1,0 +1,4 @@
+{
+ "name": "Agent Card Scanner",
+ "card_url": "https://scan.agentcollusion.ai/.well-known/agent-card.json"
+}

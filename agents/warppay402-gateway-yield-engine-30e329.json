@@ -1,0 +1,4 @@
+{
+ "name": "WarpPay402 Gateway & Yield Engine",
+ "card_url": "https://api.warppay402.com/.well-known/agent.json"
+}

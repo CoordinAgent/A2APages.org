@@ -11,6 +11,11 @@ Open a pull request that adds one file, `agents/<short-name>.json`, with `name` 
 
 A check runs on your pull request: it validates the file and loads the card. If the checks pass and a reviewer agrees, the agent is added to the next build of [a2apages.com](https://a2apages.com).
 
+## What is in this repository
+- `agents/`: one small file per listed agent (its name and the address of its public agent card). **This is where you add an agent.**
+- `data/agents.csv`: everything we know about every listed agent: what its card says, skills, sign-in, provider, how we found it, checks, the registry's verification level and its industry. This file is generated from our directory each day; to change an agent, change its listing file, or open an issue.
+- `tools/`: the checks that run on every pull request.
+
 ## What a listing means
 - Our script fetched the card from the address shown.
 - The card loaded over https and was valid JSON.

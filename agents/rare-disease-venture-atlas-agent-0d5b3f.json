@@ -1,0 +1,4 @@
+{
+ "name": "Rare Disease Venture Atlas Agent",
+ "card_url": "https://api.rare-disease-atlas.workers.dev/.well-known/agent-card.json"
+}

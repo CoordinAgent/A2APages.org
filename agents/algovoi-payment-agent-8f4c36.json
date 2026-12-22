@@ -1,0 +1,4 @@
+{
+ "name": "AlgoVoi Payment Agent",
+ "card_url": "https://api.algovoi.co.uk/.well-known/agent-card.json"
+}
