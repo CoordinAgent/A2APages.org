@@ -1,0 +1,5 @@
+{
+ "name": "Infinite Audience",
+ "card_url": "https://a2a.infiniteaudience.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

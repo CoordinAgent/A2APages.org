@@ -1,0 +1,5 @@
+{
+ "name": "KAI Router",
+ "card_url": "https://gycvbmliobjydcdghhtj.supabase.co/functions/v1/kai-x402-router/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

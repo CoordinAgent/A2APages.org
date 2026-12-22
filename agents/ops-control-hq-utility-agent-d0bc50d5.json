@@ -1,0 +1,5 @@
+{
+ "name": "Ops Control HQ Utility Agent",
+ "card_url": "https://tkoqkknsezxavtxfywkm.supabase.co/functions/v1/agent402-register-origin-shim/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

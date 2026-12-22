@@ -1,0 +1,5 @@
+{
+ "name": "Oronzo Milan Direct Booking",
+ "card_url": "https://oronzo--dbb1424cc94f11f18b571607ee4eb77e.web.val.run/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

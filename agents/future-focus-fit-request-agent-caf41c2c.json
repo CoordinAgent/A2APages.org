@@ -1,0 +1,5 @@
+{
+ "name": "Future Focus Fit Request Agent",
+ "card_url": "https://controlroom.35.196.99.167.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "CareJobs.Now Healthcare Jobs Agent",
+ "card_url": "https://carejobs.now/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

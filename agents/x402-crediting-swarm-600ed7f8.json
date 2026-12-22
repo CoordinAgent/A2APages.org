@@ -1,0 +1,5 @@
+{
+ "name": "x402 Crediting Swarm",
+ "card_url": "https://x402-crediting-swarm.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "GENESIS Machine Decision Intelligence",
+ "card_url": "https://genesis.palsus2023.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

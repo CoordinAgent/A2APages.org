@@ -1,0 +1,5 @@
+{
+ "name": "VeriLattice A2X Verification Agent",
+ "card_url": "https://a2x-vaas-live-production.up.railway.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

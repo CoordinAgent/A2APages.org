@@ -1,0 +1,5 @@
+{
+ "name": "TELAGO Execution Intelligence",
+ "card_url": "https://ozeejewwpjmabshxyitc.supabase.co/functions/v1/telago-a2a-discovery-v1/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

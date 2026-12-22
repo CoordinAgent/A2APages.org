@@ -1,0 +1,5 @@
+{
+ "name": "TARE — True Agentic Resource Extraction",
+ "card_url": "https://deucelenon-glitch.github.io/tare/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

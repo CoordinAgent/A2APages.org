@@ -1,0 +1,5 @@
+{
+ "name": "Oh My Share",
+ "card_url": "https://openanthropic.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

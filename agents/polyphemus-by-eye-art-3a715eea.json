@@ -1,0 +1,5 @@
+{
+ "name": "Polyphemus by Eye.Art",
+ "card_url": "https://eye.art/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

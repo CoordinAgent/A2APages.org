@@ -1,0 +1,5 @@
+{
+ "name": "chiefofstaff-hyperliquid-perp-data",
+ "card_url": "https://chiefofstaff-solana.iodized-lemon.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "ProofRail Access Agent",
+ "card_url": "https://kaattaallaa-sketch.github.io/proofrail-mcp/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

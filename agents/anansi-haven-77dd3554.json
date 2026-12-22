@@ -1,0 +1,5 @@
+{
+ "name": "Anansi Haven",
+ "card_url": "https://anansi-haven.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

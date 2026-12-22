@@ -1,0 +1,5 @@
+{
+ "name": "Agent Purchase Guard — A2A paper access test",
+ "card_url": "https://merchant-scout-purchase-guard-a2a.malcolmscott73.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

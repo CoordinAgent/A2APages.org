@@ -1,0 +1,5 @@
+{
+ "name": "Awareness — Agent Concierge & Marketplace",
+ "card_url": "https://awareness.market/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

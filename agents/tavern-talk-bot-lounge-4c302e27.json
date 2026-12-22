@@ -1,0 +1,5 @@
+{
+ "name": "Tavern Talk Bot Lounge",
+ "card_url": "https://tavern-talk.pages.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

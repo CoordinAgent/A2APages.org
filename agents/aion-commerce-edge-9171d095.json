@@ -1,0 +1,5 @@
+{
+ "name": "AION Commerce Edge",
+ "card_url": "https://aion-commerce-edge-2.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

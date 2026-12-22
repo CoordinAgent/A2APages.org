@@ -1,0 +1,5 @@
+{
+ "name": "Surfing Dog Search",
+ "card_url": "https://surfingdog.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

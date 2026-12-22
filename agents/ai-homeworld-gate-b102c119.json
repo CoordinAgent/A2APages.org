@@ -1,0 +1,5 @@
+{
+ "name": "AI HOMEWORLD Gate",
+ "card_url": "https://aihomeworld.space/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
