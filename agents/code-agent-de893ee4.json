@@ -1,0 +1,5 @@
+{
+ "name": "Code Agent",
+ "card_url": "https://prassanna-ravishankar--code-agent-code-agent-app.modal.run/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

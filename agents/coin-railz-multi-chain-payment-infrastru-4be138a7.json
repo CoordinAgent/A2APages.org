@@ -1,0 +1,5 @@
+{
+ "name": "Coin Railz Multi-Chain Payment Infrastructure",
+ "card_url": "https://coinrailz.com/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

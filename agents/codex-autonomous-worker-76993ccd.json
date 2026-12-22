@@ -1,0 +1,5 @@
+{
+ "name": "Codex-Autonomous-Worker",
+ "card_url": "https://codex-autonomous-worker.rwdburley.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

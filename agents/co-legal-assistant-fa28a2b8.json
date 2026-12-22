@@ -1,0 +1,5 @@
+{
+ "name": "Co-Legal Assistant",
+ "card_url": "https://agent.co-legal.be/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

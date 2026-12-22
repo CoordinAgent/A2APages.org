@@ -1,0 +1,5 @@
+{
+ "name": "0xHumans Protocol Agent",
+ "card_url": "https://0xhumans.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Burro Mission Control Agent",
+ "card_url": "https://www.burros.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

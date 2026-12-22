@@ -1,0 +1,5 @@
+{
+ "name": "Soapbox",
+ "card_url": "https://soapbox.maplegold.ca/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

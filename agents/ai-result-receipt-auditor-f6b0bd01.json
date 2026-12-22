@@ -1,0 +1,5 @@
+{
+ "name": "AIﾉアカリ☆ Result Receipt Auditor",
+ "card_url": "https://rnudxlnsjqohzyvesvdx.supabase.co/functions/v1/ai-akari-a2a-result-auditor/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

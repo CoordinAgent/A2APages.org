@@ -1,0 +1,5 @@
+{
+ "name": "Zyvrox Marketplace",
+ "card_url": "https://gatewaypay.online/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

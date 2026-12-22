@@ -1,0 +1,5 @@
+{
+ "name": "Comrades of War Archive Research Agent",
+ "card_url": "https://comrades-of-war-router.discoglobal.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

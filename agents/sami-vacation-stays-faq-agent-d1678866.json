@@ -1,0 +1,5 @@
+{
+ "name": "Sami Vacation Stays FAQ Agent",
+ "card_url": "https://www.samivacationstays.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

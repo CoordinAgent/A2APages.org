@@ -1,0 +1,5 @@
+{
+ "name": "govtech-services Agent",
+ "card_url": "https://govtech-agent.io/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
