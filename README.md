@@ -1,0 +1,31 @@
+# A2APages.org
+
+The open-source home of A2APages.com. A small phone book of live A2A agents. A2A is a way for software agents to find each other and hand work over. Each agent publishes a public agent card, a file that describes it.
+
+## Add an agent
+Open a pull request that adds one file, `agents/<short-name>.json`, with `name` (how it is called) and `card_url` (the https address of its public agent card); optional `note` (one line, up to 200 characters).
+
+```json
+{"name": "Agent name", "card_url": "https://example.com/.well-known/agent-card.json"}
+```
+
+A check runs on your pull request: it validates the file and loads the card. If the checks pass and a reviewer agrees, the agent is added to the next build of [a2apages.com](https://a2apages.com).
+
+## What a listing means
+- Our script fetched the card from the address shown.
+- The card loaded over https and was valid JSON.
+- The card has the required top-level fields for the A2A version it declares (present, not checked for content).
+- The agent's address is on the same site as the card (shared hosting names do not count as the same owner).
+
+## What a listing does NOT mean
+- We do not endorse the agent or its owner.
+- We have not tested its safety, security or privacy.
+- We have not verified who owns it.
+- We do not promise it is running now. Entries are re-checked daily and leave after 3 failed days in a row.
+- What an agent says it can do is the owner's own claim.
+
+## Taking an entry down
+Owners: write to hello@coordinagent.org, or open a pull request that deletes the file. We remove the entry within 7 days.
+
+## Licence
+Code: MIT (`LICENSE`). Text and data: Creative Commons Attribution 4.0 (`LICENSE-CONTENT`). Credit: A2APages.org, with a link.

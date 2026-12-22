@@ -1,0 +1,11 @@
+# Lint rules for the Python in this repository: errors, unused code, import order, likely bugs, simpler code,
+# modern syntax, and type hints and docstrings for the build tools (the tests need neither).
+line-length = 150
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "I", "B", "C4", "SIM", "UP", "RET", "ANN", "D1"]
+ignore = ["D105", "D107", "D203", "D213"]
+
+[lint.per-file-ignores]
+"tests/*" = ["ANN", "D1"]
