@@ -73,15 +73,17 @@ def fake_github(calls, files, runs_conclusion="success", comments=None):
     def fake(*args, payload=None):
         path = args[-1]
         calls.append((args, payload))
-        if "--paginate" in args:
+        if "page=" in path:
+            if "page=2" in path:
+                return {} if "/actions/" in path else []
             if "/pulls?" in path:
-                return [[{"number": 1}]]
+                return [{"number": 1}]
             if "/comments" in path:
-                return [comments or []]
+                return comments or []
             if "/actions/runs?" in path:
-                return [{"workflow_runs": [{**RUN, "head_sha": "abc", "conclusion": runs_conclusion}]}]
+                return {"workflow_runs": [{**RUN, "head_sha": "abc", "conclusion": runs_conclusion}]}
             if "/jobs" in path:
-                return [{"jobs": GOOD_JOBS(0)}]
+                return {"jobs": GOOD_JOBS(0)}
         if path == "user":
             return {"login": "bot"}
         if path.endswith("/pulls/1"):
@@ -94,6 +96,16 @@ def fake_github(calls, files, runs_conclusion="success", comments=None):
             return BLOB
         return None
     return fake
+
+
+class PagingTests(unittest.TestCase):
+    def test_every_page_is_read(self):
+        original = m.gh
+        m.gh = lambda path, payload=None: [{"n": i} for i in range(100)] if path.endswith("page=1") else [{"n": 100}]
+        try:
+            self.assertEqual(len(m.gh_all("repos/R/pulls?state=open")), 101)
+        finally:
+            m.gh = original
 
 
 class RunTests(unittest.TestCase):
@@ -143,8 +155,8 @@ class RunTests(unittest.TestCase):
 
     def test_an_error_on_one_request_does_not_stop_the_pass(self):
         def fake(*args, payload=None):
-            if "--paginate" in args:
-                return [[{"number": 1}, {"number": 2}]]
+            if args[-1].endswith("page=1"):
+                return [{"number": 1}, {"number": 2}]
             if args[-1] == "user":
                 return {"login": "bot"}
             raise RuntimeError("boom")

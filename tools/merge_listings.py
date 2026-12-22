@@ -42,12 +42,16 @@ def gh(*args: str, payload: dict | None = None) -> dict | list | None:
 
 
 def gh_all(path: str, key: str | None = None) -> list:
-    """Every item of a paginated list (the whole result, however long); key names the list inside an object answer."""
-    pages = gh("--paginate", "--slurp", path) or []
-    items = []
-    for page in pages:
-        items += (page.get(key, []) if key else page) if isinstance(page, dict) else page
-    return items
+    """Every item of a paginated list (the whole result, however long), read page by page; key names the list inside an object answer."""
+    items: list = []
+    page = 1
+    while True:
+        answer = gh(f"{path}{'&' if '?' in path else '?'}per_page=100&page={page}") or ([] if key is None else {})
+        chunk = answer.get(key, []) if key else answer
+        items += chunk
+        if len(chunk) < 100:
+            return items
+        page += 1
 
 
 def decide(pr: dict, files: list[dict], total_files: int, blob: dict | None, check: str | None) -> tuple[str, str]:
@@ -103,11 +107,11 @@ def judge(repo: str, number: int) -> tuple[dict, str, str, str]:
     blob = None
     if len(files) == 1 and LISTING_PATH.fullmatch(files[0]["filename"]) and files[0]["status"] == "added":
         blob = gh(f"repos/{repo}/contents/{files[0]['filename']}?ref={sha}")
-    runs = gh_all(f"repos/{repo}/actions/runs?head_sha={sha}&event=pull_request&per_page=100", "workflow_runs")
+    runs = gh_all(f"repos/{repo}/actions/runs?head_sha={sha}&event=pull_request", "workflow_runs")
     runs = [r for r in runs if r["head_sha"] == sha]
 
     def jobs_for(run_id: int) -> list[dict]:
-        return gh_all(f"repos/{repo}/actions/runs/{run_id}/jobs?per_page=100", "jobs")
+        return gh_all(f"repos/{repo}/actions/runs/{run_id}/jobs", "jobs")
     verdict, reason = decide(pr, files, total, blob, check_verdict(runs, jobs_for))
     return pr, verdict, reason, sha
 
@@ -116,7 +120,7 @@ def run(repo: str, dry: bool) -> list[str]:
     """One pass over the open pull requests. Returns the lines of the report."""
     report = []
     me = (gh("user") or {}).get("login", "")
-    for item in gh_all(f"repos/{repo}/pulls?state=open&per_page=100"):
+    for item in gh_all(f"repos/{repo}/pulls?state=open"):
         number = item["number"]
         try:
             pr, verdict, reason, sha = judge(repo, number)
@@ -125,7 +129,7 @@ def run(repo: str, dry: bool) -> list[str]:
                 body = {"merge_method": "squash", "sha": sha, "commit_title": f"List {pr['title'][:60]} (#{number})"}
                 gh(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "--input", "-", payload=body)
             elif verdict == "fail" and not dry:
-                comments = gh_all(f"repos/{repo}/issues/{number}/comments?per_page=100")
+                comments = gh_all(f"repos/{repo}/issues/{number}/comments")
                 if not any(MARKER in c["body"] and c["user"]["login"] == me for c in comments):
                     gh(f"repos/{repo}/issues/{number}/comments", "-X", "POST", "--input", "-", payload={"body": FAIL_COMMENT})
         except (RuntimeError, KeyError, ValueError) as error:
