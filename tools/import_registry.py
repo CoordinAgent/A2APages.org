@@ -144,6 +144,16 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return subprocess.run(["git", *args], cwd=REPO, check=check, capture_output=True, text=True)
 
 
+def ours(commit: str) -> bool:
+    """True only for a commit this importer made: its author and message, and nothing but new agents/<name>.json files."""
+    fields = git("show", "-s", "--format=%ae%n%s", commit).stdout.splitlines()
+    subject = r"List \d+ agents named in the A2A Registry public listing"
+    if len(fields) != 2 or fields[0] != "hello@coordinagent.org" or not re.fullmatch(subject, fields[1]):
+        return False
+    changes = [line.split("\t") for line in git("show", "--format=", "--name-status", commit).stdout.splitlines() if line]
+    return bool(changes) and all(len(c) == 2 and c[0] == "A" and re.fullmatch(r"agents/[A-Za-z0-9._-]+\.json", c[1]) for c in changes)
+
+
 def sync_main() -> None:
     """Require a clean checkout of main, bring it up to date and push anything left over from an earlier failed push."""
     if git("status", "--porcelain").stdout.strip():
@@ -154,7 +164,11 @@ def sync_main() -> None:
     if pulled.returncode:
         git("rebase", "--abort", check=False)
         raise RuntimeError(f"could not bring main up to date: {pulled.stderr.strip()[-200:]}")
-    if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
+    ahead = git("rev-list", "--reverse", "origin/main..HEAD").stdout.split()
+    for commit in ahead:
+        if not ours(commit):
+            raise RuntimeError(f"the checkout holds a commit that is not one of the importer's ({commit[:8]}); nothing was done")
+    if ahead:
         git("push", "-q", "origin", "main")
 
 
@@ -184,17 +198,21 @@ def main() -> int:
         try:
             for name, listing in batch:
                 target = free_path(folder, name, listing)
-                target.write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-                written.append(target)
+                with target.open("x", encoding="utf-8") as handle:  # exclusive: a file that appeared meanwhile is never touched
+                    written.append(target)
+                    handle.write(json.dumps(listing, indent=1, ensure_ascii=False) + "\n")
         except Exception:
             for path in written:
                 path.unlink(missing_ok=True)
             raise
         git("add", "--", *[str(path.relative_to(REPO)) for path in written])
-        staged = git("diff", "--cached", "--name-only").stdout.split()
-        if len(staged) != len(written):
+        staged = set(git("diff", "--cached", "--name-only").stdout.split())
+        expected = {str(path.relative_to(REPO)) for path in written}
+        if staged != expected:
             git("reset", "-q")
-            raise RuntimeError(f"expected {len(written)} staged files, found {len(staged)}; nothing committed")
+            for path in written:
+                path.unlink(missing_ok=True)
+            raise RuntimeError(f"staged {len(staged)} paths, expected {len(expected)}; nothing committed")
         git(*IDENT, "commit", "-q", "-m", f"List {len(written)} agents named in the A2A Registry public listing")
         sync_main()
         return 0

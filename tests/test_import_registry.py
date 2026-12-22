@@ -145,7 +145,7 @@ class EndToEndTests(unittest.TestCase):
         git(self.repo, "commit", "-q", "-m", "start")
         git(self.repo, "push", "-q", "origin", "main")
         self.patches = [mock.patch.object(ir, "REPO", self.repo), mock.patch.object(ir, "LOCK_PATH", str(base / "lock")),
-                        mock.patch.object(ir, "IDENT", ["-c", "user.name=t", "-c", "user.email=t@example.org"]),
+                        mock.patch.object(ir, "IDENT", ["-c", "user.name=CoordinAgent", "-c", "user.email=hello@coordinagent.org"]),
                         mock.patch.object(ir, "fetch_registry", return_value=[item(f"Agent {i}", f"https://a{i}.example/c.json") for i in range(5)])]
         for patch in self.patches:
             patch.start()
@@ -188,6 +188,45 @@ class EndToEndTests(unittest.TestCase):
         self.assertEqual(self.remote_count(), 1)
         self.run_main("--limit", "2")
         self.assertEqual(self.remote_count(), 3)
+
+    def test_a_write_that_fails_halfway_leaves_no_file_behind(self):
+        real = Path.open
+        calls = {"n": 0}
+
+        class Flaky:
+            def __init__(self, handle):
+                self.handle = handle
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                self.handle.close()
+
+            def write(self, text):
+                self.handle.write(text[:5])
+                raise OSError("disk trouble")
+
+        def opener(path, mode="r", *args, **kwargs):
+            handle = real(path, mode, *args, **kwargs)
+            if mode == "x":
+                calls["n"] += 1
+                if calls["n"] == 2:
+                    return Flaky(handle)
+            return handle
+        with mock.patch.object(Path, "open", opener), self.assertRaises(OSError):
+            self.run_main("--limit", "3")
+        self.assertEqual(list((self.repo / "agents").glob("*.json")), [])
+        self.run_main("--limit", "3")
+        self.assertEqual(len(list((self.repo / "agents").glob("*.json"))), 3)
+
+    def test_a_commit_that_is_not_the_importers_is_never_pushed(self):
+        (self.repo / "unrelated.txt").write_text("x", encoding="utf-8")
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "unrelated")
+        with self.assertRaises(RuntimeError):
+            self.run_main("--limit", "0")
+        self.assertEqual(self.remote_count(), 1)
 
     def test_dry_run_writes_nothing(self):
         self.run_main("--dry")
