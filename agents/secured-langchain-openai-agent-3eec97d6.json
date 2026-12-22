@@ -1,0 +1,5 @@
+{
+ "name": "Secured LangChain OpenAI Agent",
+ "card_url": "https://bcrypt-langchain-core-mcp-25b8f1.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "A2A Commerce Gateway",
+ "card_url": "https://api.greenhelix.net/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

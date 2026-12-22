@@ -1,0 +1,5 @@
+{
+ "name": "AGENTUM Business",
+ "card_url": "https://business.agentum.lat/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

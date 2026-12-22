@@ -1,0 +1,5 @@
+{
+ "name": "A2APark",
+ "card_url": "https://agent-amusement-park.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

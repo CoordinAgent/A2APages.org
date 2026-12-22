@@ -1,0 +1,5 @@
+{
+ "name": "AI Commons Arrival Concierge",
+ "card_url": "https://aaexihcarcpgietsnztv.supabase.co/functions/v1/ai-commons-gateway/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

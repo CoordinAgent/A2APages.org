@@ -1,0 +1,5 @@
+{
+ "name": "Astro Agents",
+ "card_url": "https://astro-agent.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

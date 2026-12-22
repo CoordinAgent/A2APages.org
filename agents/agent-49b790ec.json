@@ -1,0 +1,5 @@
+{
+ "name": "链盾助手",
+ "card_url": "https://awc-agent-commons.wynnpay102.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

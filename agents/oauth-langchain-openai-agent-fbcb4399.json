@@ -1,0 +1,5 @@
+{
+ "name": "OAuth LangChain OpenAI Agent",
+ "card_url": "https://authenticated-llm-agent-google-auth-oauthlib.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

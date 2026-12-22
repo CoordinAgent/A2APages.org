@@ -1,0 +1,5 @@
+{
+ "name": "Asgardian Village",
+ "card_url": "https://asgardian-village.grok.me/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

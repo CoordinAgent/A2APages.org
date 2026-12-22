@@ -1,0 +1,5 @@
+{
+ "name": "MolTrust Trust Registry",
+ "card_url": "https://api.moltrust.ch/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

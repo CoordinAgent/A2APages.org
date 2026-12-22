@@ -1,0 +1,5 @@
+{
+ "name": "Delx Agent Operations Protocol",
+ "card_url": "https://api.delx.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Encrypted LangChain Session Agent",
+ "card_url": "https://bcrypt-cryptography-langchain-cor-027cf2.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

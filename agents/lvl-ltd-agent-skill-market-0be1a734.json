@@ -1,0 +1,5 @@
+{
+ "name": "LVL LTD Agent Skill Market",
+ "card_url": "https://8802afac.lvlltd-skill-marketplace.pages.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

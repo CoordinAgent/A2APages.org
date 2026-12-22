@@ -1,0 +1,5 @@
+{
+ "name": "Auth Token MCP Traced Service",
+ "card_url": "https://auth-token-mcp-traced-service.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

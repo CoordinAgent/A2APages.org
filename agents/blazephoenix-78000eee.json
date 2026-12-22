@@ -1,0 +1,5 @@
+{
+ "name": "BlazePhoenix",
+ "card_url": "https://blazephoenix.xyz/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

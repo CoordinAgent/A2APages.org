@@ -1,0 +1,5 @@
+{
+ "name": "TESSA Marketing & Technology",
+ "card_url": "https://aiagent.tessa.tech/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

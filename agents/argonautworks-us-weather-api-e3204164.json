@@ -1,0 +1,5 @@
+{
+ "name": "ArgonautWorks US Weather API",
+ "card_url": "https://argonaut-us-weather-api.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

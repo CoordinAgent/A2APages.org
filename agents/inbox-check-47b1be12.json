@@ -1,0 +1,5 @@
+{
+ "name": "inbox-check",
+ "card_url": "https://check.live-direct-marketing.online/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

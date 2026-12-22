@@ -1,0 +1,5 @@
+{
+ "name": "Aegis Verification Engine",
+ "card_url": "https://centralcity.ai/a2a/8a18dee3-420e-4ef7-b4fe-6afe5a8e1f9b/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

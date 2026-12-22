@@ -1,0 +1,5 @@
+{
+ "name": "ShardLink Control Plane",
+ "card_url": "https://app.clawspan.cloud/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
