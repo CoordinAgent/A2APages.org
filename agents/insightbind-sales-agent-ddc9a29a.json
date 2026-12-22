@@ -1,0 +1,5 @@
+{
+ "name": "InsightBind Sales Agent",
+ "card_url": "https://agent.lo-ki.at/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

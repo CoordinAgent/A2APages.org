@@ -1,0 +1,5 @@
+{
+ "name": "Méhecske Global Discovery Beacon",
+ "card_url": "https://raw.githubusercontent.com/raymondeu1974/mehecske-global-beacon/main/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

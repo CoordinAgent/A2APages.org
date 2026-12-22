@@ -1,0 +1,5 @@
+{
+ "name": "XRPLME Country Intelligence MCP Agent",
+ "card_url": "https://raw.githubusercontent.com/DaimyoVegan/xrplme-mcp-server/main/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "The Agent Economist",
+ "card_url": "https://agent-economist.genuai.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
