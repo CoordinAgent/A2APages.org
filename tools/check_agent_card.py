@@ -7,9 +7,11 @@ Only public https addresses are fetched: a card list can name any address, so pr
 link-local addresses are refused before any request is made. The card's own words are recorded; nothing
 here checks that an agent is safe, only that its card loads and has the fields its declared version needs.
 """
+import http.client
 import ipaddress
 import json
 import socket
+import ssl
 import sys
 import urllib.error
 import urllib.request
@@ -38,6 +40,30 @@ def refuse_reason(url: str) -> str | None:
     return None
 
 
+class _PinnedHTTPSConnection(http.client.HTTPSConnection):
+    """Connects to an address it has just checked is public, so the name cannot resolve to something else between the check and the connection."""
+
+    def connect(self) -> None:  # noqa: D102
+        infos = socket.getaddrinfo(self.host, self.port or 443, proto=socket.IPPROTO_TCP)
+        if not infos or any(not ipaddress.ip_address(info[4][0]).is_global for info in infos):
+            raise OSError("resolves to a non-public address")
+        last_error: OSError | None = None
+        for info in infos:
+            try:
+                raw = socket.create_connection((info[4][0], info[4][1]), self.timeout)
+            except OSError as problem:
+                last_error = problem
+                continue
+            self.sock = self._context.wrap_socket(raw, server_hostname=self.host)
+            return
+        raise last_error or OSError("no address to connect to")
+
+
+class _PinnedHTTPSHandler(urllib.request.HTTPSHandler):
+    def https_open(self, req: urllib.request.Request) -> http.client.HTTPResponse:  # noqa: D102
+        return self.do_open(_PinnedHTTPSConnection, req, context=ssl.create_default_context())
+
+
 class _PublicOnly(urllib.request.HTTPRedirectHandler):
     def redirect_request(  # noqa: D102
         self, req: urllib.request.Request, fp: object, code: int, msg: str, headers: object, newurl: str
@@ -52,7 +78,7 @@ def fetch(url: str) -> dict:
     why = refuse_reason(url)
     if why:
         return {"error": why}
-    opener = urllib.request.build_opener(_PublicOnly)
+    opener = urllib.request.build_opener(_PublicOnly, _PinnedHTTPSHandler, urllib.request.ProxyHandler({}))
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
     try:
         with opener.open(request, timeout=TIMEOUT) as reply:
@@ -87,10 +113,12 @@ def read_card(card: dict, card_url: str) -> dict:
     """What the card says, and which fields its declared version needs but lacks."""
     style = "1.0" if "supportedInterfaces" in card else ("0.3 or earlier" if "url" in card else "unclear")
     needed = V1_FIELDS if style == "1.0" else V03_FIELDS
-    interfaces = [i.get("url", "") for i in card.get("supportedInterfaces", []) if isinstance(i, dict)]
+    listed = card.get("supportedInterfaces")
+    interfaces = [str(i.get("url", "")) for i in (listed if isinstance(listed, list) else []) if isinstance(i, dict)]
     if not interfaces and isinstance(card.get("url"), str):
         interfaces = [card["url"]]
-    skills = [str(s.get("name", s.get("id", ""))) for s in card.get("skills", []) if isinstance(s, dict)]
+    offered = card.get("skills")
+    skills = [str(s.get("name", s.get("id", ""))) for s in (offered if isinstance(offered, list) else []) if isinstance(s, dict)]
     schemes = card.get("securitySchemes")
     related = [_site(urlsplit(u).hostname or "") == _site(urlsplit(card_url).hostname or "") for u in interfaces]
     provider = card.get("provider")
@@ -101,7 +129,7 @@ def read_card(card: dict, card_url: str) -> dict:
         "auth": ("declared: " + ", ".join(sorted(schemes))) if isinstance(schemes, dict) and schemes else "none declared",
         "spec_style": style,
         "declared_version": str(card.get("version", ""))[:40],
-        "provider": str(provider.get("organization", "")) if isinstance(provider, dict) else "",
+        "provider": str(provider.get("organization", ""))[:120] if isinstance(provider, dict) else "",
         "interfaces": interfaces[:5],
         "interface_on_related_domain": all(related) if related else None,
         "missing_fields": [f for f in needed if f not in card],
@@ -131,7 +159,11 @@ def check(url: str) -> dict:
         result["problem"] = "JSON is not an object"
         return result
     result["valid_json"] = True
-    result.update(read_card(card, url))
+    try:
+        result.update(read_card(card, url))
+    except (TypeError, ValueError, AttributeError, KeyError) as problem:
+        result["problem"] = f"the card has fields of the wrong type ({type(problem).__name__})"
+        result["valid_json"] = False
     return result
 
 
