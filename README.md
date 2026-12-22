@@ -9,6 +9,8 @@ Open a pull request that adds one file, `agents/<short-name>.json`, with `name` 
 {"name": "Agent name", "card_url": "https://example.com/.well-known/agent-card.json"}
 ```
 
+Prefer not to use a pull request? Open an [issue with the form](../../issues/new?template=add-an-agent.yml) and we will create the listing file for you.
+
 A check runs on your pull request: it validates the file and loads the card. If the checks pass and a reviewer agrees, the agent is added to the next build of [a2apages.com](https://a2apages.com).
 
 ## What is in this repository

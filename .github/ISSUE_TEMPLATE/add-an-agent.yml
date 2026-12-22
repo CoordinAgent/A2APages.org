@@ -1,0 +1,23 @@
+name: Ask us to list an agent
+description: For people who would rather not open a pull request. We turn this into the listing file for you.
+title: "List an agent: "
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Agent name
+      description: How the agent is called, up to 80 characters.
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Address of its public agent card
+      description: The https address where the agent publishes its agent card.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Anything we should know (optional)
+      description: One or two lines. We list the agent for what its own card says; we do not endorse it.
