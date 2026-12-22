@@ -50,10 +50,13 @@ def fetch_registry(cache: Path) -> list[dict]:
     for page in range(1, MAX_PAGES + 1):
         request = urllib.request.Request(API.format(page=page), headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=30) as reply:  # noqa: S310 - fixed https address
-            data = json.loads(reply.read(MAX_PAGE_BYTES + 1))
+            raw = reply.read(MAX_PAGE_BYTES + 1)
+        if len(raw) > MAX_PAGE_BYTES:
+            raise ValueError("a registry page is larger than we accept")
+        data = json.loads(raw)
         got = data.get("agents") if isinstance(data, dict) else None
         total = data.get("total") if isinstance(data, dict) else None
-        if not isinstance(got, list) or not isinstance(total, int):
+        if not isinstance(got, list) or not isinstance(total, int) or isinstance(total, bool) or total < 0:
             raise ValueError("the registry answered in a shape we do not know")
         agents += got
         if not got or page * 100 >= total:
@@ -71,9 +74,18 @@ def file_name(name: str, card_url: str, digits: int = 8) -> str:
     return f"{slug}-{hashlib.sha1(card_url.encode()).hexdigest()[:digits]}.json"
 
 
+def encodable(text: str) -> bool:
+    """True when the text can be written as UTF-8 (JSON allows escaped half-characters that cannot)."""
+    try:
+        text.encode("utf-8")
+    except UnicodeEncodeError:
+        return False
+    return True
+
+
 def good_address(url: object) -> bool:
     """True for a plain https address with a host, of sensible length, with no spaces or control characters."""
-    if not isinstance(url, str) or not url or len(url) > MAX_URL or any(ord(ch) <= 32 or ord(ch) == 127 for ch in url):
+    if not isinstance(url, str) or not url or len(url) > MAX_URL or any(ord(ch) <= 32 or ord(ch) == 127 for ch in url) or not encodable(url):
         return False
     try:
         parts = urlsplit(url)
@@ -86,7 +98,7 @@ def good_address(url: object) -> bool:
 def listing_for(item: dict) -> dict | None:
     """The listing file content for one registry entry, or None when it should not be listed."""
     url, name = item.get("manifestUrl"), item.get("displayName")
-    if item.get("status") != "ACTIVE" or not good_address(url) or not isinstance(name, str) or not name.strip():
+    if item.get("status") != "ACTIVE" or not good_address(url) or not isinstance(name, str) or not name.strip() or not encodable(name):
         return None
     listing = {"name": " ".join(name.split())[:80], "card_url": url, "note": NOTE}
     return None if check_listing.problems(listing) else listing
@@ -168,11 +180,16 @@ def main() -> int:
         print(f"{len(batch)} new listings{' (dry run, nothing written)' if args.dry else ''}")
         if args.dry or not batch:
             return 0
-        written = []
-        for name, listing in batch:
-            target = free_path(folder, name, listing)
-            target.write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-            written.append(target)
+        written: list[Path] = []
+        try:
+            for name, listing in batch:
+                target = free_path(folder, name, listing)
+                target.write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+                written.append(target)
+        except Exception:
+            for path in written:
+                path.unlink(missing_ok=True)
+            raise
         git("add", "--", *[str(path.relative_to(REPO)) for path in written])
         staged = git("diff", "--cached", "--name-only").stdout.split()
         if len(staged) != len(written):

@@ -63,6 +63,14 @@ class BatchTests(unittest.TestCase):
     def test_an_entry_that_is_not_an_object_does_not_stop_the_batch(self):
         self.assertEqual(len(ir.new_listings([None, "x", 3, item()], set(), 10)), 1)
 
+    def test_half_characters_in_a_name_or_address_are_skipped_and_do_not_break_the_batch(self):
+        lone = "\ud800"
+        for bad in (item(name="Bad" + lone), item(url="https://x.example/" + lone)):
+            self.assertIsNone(ir.listing_for(bad))
+        got = ir.new_listings([item("Good", "https://good.example/c.json"), item("Bad" + lone, "https://bad.example/c.json"),
+                               item("Bad two", "https://bad.example/" + lone)], set(), 10)
+        self.assertEqual([listing["name"] for _, listing in got], ["Good"])
+
     def test_one_bad_address_does_not_abort_the_batch(self):
         got = ir.new_listings([item("Bad", "https://[bad"), item("Good", "https://good.example/c.json")], set(), 10)
         self.assertEqual([listing["name"] for _, listing in got], ["Good"])
@@ -101,9 +109,19 @@ class RegistryReadTests(unittest.TestCase):
                 self.assertEqual(len(ir.fetch_registry(cache)), 1)
 
     def test_unexpected_answers_are_errors(self):
-        for answer in (["not", "an", "object"], {"agents": "x", "total": 1}, {"agents": [], "total": "many"}, {"total": 3}):
+        for answer in (["not", "an", "object"], {"agents": "x", "total": 1}, {"agents": [], "total": "many"}, {"total": 3},
+                       {"agents": [], "total": True}, {"agents": [], "total": -1}):
             with self.assertRaises(ValueError, msg=answer):
                 self.read(None, answer)
+
+
+class SizeTests(unittest.TestCase):
+    def test_a_page_over_the_size_limit_is_refused_before_parsing(self):
+        reply = mock.MagicMock()
+        reply.__enter__.return_value = reply
+        reply.read.return_value = b"x" * (ir.MAX_PAGE_BYTES + 1)
+        with mock.patch.object(ir.urllib.request, "urlopen", return_value=reply), self.assertRaises(ValueError):
+            ir.fetch_registry(Path("/nonexistent/cache.json"))
 
 
 def git(path, *args):
