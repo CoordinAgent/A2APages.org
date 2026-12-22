@@ -4,12 +4,16 @@
 Run on a timer by the server (nothing here needs a model). It reads the registry's public list (at most once a day; the answer is kept
 in a cache file), skips every card address already listed, and writes up to --limit new files agents/<name>.json, each with the agent's
 name and card address and a note saying where it came from. It copies nothing else from the registry: the card itself is fetched later,
-by us, from the agent's own site, by the job that builds the directory. Then it commits and pushes the files to main.
+by us, from the agent's own site, by the job that builds the directory. Then it commits and pushes exactly the files it wrote.
+Safety: one pass at a time (a lock shared with the build job), a clean checkout of main is required, commits left over from a failed push are
+pushed first, a failed rebase is undone, and one odd registry entry is skipped without stopping the batch.
 Usage: import_registry.py [--dry] [--limit N] [--cache FILE]   (run from a checkout of the repository)
 """
 import argparse
+import fcntl
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -24,9 +28,13 @@ import check_listing  # noqa: E402
 API = "https://api.a2a-registry.org/public/agents?limit=100&page={page}"
 USER_AGENT = "CoordinAgent-directory/1.0 (+https://coordinagent.org; hello@coordinagent.org)"
 NOTE = "Named in the A2A Registry's public listing; we fetch the card ourselves."
-CACHE_HOURS = 20
+CACHE_HOURS = 24
 MAX_PAGES = 60
+MAX_PAGE_BYTES = 2_000_000
+MAX_URL = 2000
+LOCK_PATH = "/var/lock/a2a-repo.lock"
 REPO = Path(__file__).resolve().parent.parent
+IDENT = ["-c", "user.name=CoordinAgent", "-c", "user.email=hello@coordinagent.org"]
 
 
 def fetch_registry(cache: Path) -> list[dict]:
@@ -42,30 +50,43 @@ def fetch_registry(cache: Path) -> list[dict]:
     for page in range(1, MAX_PAGES + 1):
         request = urllib.request.Request(API.format(page=page), headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=30) as reply:  # noqa: S310 - fixed https address
-            data = json.load(reply)
+            data = json.loads(reply.read(MAX_PAGE_BYTES + 1))
         got = data.get("agents") if isinstance(data, dict) else None
-        if not isinstance(got, list):
+        total = data.get("total") if isinstance(data, dict) else None
+        if not isinstance(got, list) or not isinstance(total, int):
             raise ValueError("the registry answered in a shape we do not know")
         agents += got
-        if not got or page * 100 >= data.get("total", 0):
+        if not got or page * 100 >= total:
             break
         time.sleep(2)
-    cache.write_text(json.dumps(agents), encoding="utf-8")
+    temporary = cache.with_suffix(".tmp")
+    temporary.write_text(json.dumps(agents), encoding="utf-8")
+    temporary.replace(cache)
     return agents
 
 
-def file_name(name: str, card_url: str) -> str:
-    """agents/<slug>-<six hex of the card address>.json, the same shape as the existing listing files."""
+def file_name(name: str, card_url: str, digits: int = 8) -> str:
+    """agents/<slug>-<hex of the card address>.json; more digits are used when two different cards would share a name."""
     slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40].strip("-") or "agent"
-    return f"{slug}-{hashlib.sha1(card_url.encode()).hexdigest()[:6]}.json"
+    return f"{slug}-{hashlib.sha1(card_url.encode()).hexdigest()[:digits]}.json"
+
+
+def good_address(url: object) -> bool:
+    """True for a plain https address with a host, of sensible length, with no spaces or control characters."""
+    if not isinstance(url, str) or not url or len(url) > MAX_URL or any(ord(ch) <= 32 or ord(ch) == 127 for ch in url):
+        return False
+    try:
+        parts = urlsplit(url)
+        parts.port  # noqa: B018 - reading it raises ValueError for a bad port
+    except ValueError:
+        return False
+    return parts.scheme == "https" and bool(parts.hostname)
 
 
 def listing_for(item: dict) -> dict | None:
     """The listing file content for one registry entry, or None when it should not be listed."""
     url, name = item.get("manifestUrl"), item.get("displayName")
-    if item.get("status") != "ACTIVE" or not isinstance(url, str) or not isinstance(name, str) or not name.strip():
-        return None
-    if urlsplit(url).scheme != "https" or any(ch in url for ch in " \n\r\t"):
+    if item.get("status") != "ACTIVE" or not good_address(url) or not isinstance(name, str) or not name.strip():
         return None
     listing = {"name": " ".join(name.split())[:80], "card_url": url, "note": NOTE}
     return None if check_listing.problems(listing) else listing
@@ -92,9 +113,37 @@ def listed_cards(folder: Path) -> set[str]:
     for path in folder.glob("*.json"):
         try:
             found.add(json.loads(path.read_text(encoding="utf-8"))["card_url"])
-        except (OSError, ValueError, KeyError):
+        except (OSError, ValueError, KeyError, TypeError):
             continue
     return found
+
+
+def free_path(folder: Path, name: str, listing: dict) -> Path:
+    """A path for this listing that holds no other card: the same name with a longer hex suffix when another card already uses it."""
+    for digits in (8, 12, 16, 40):
+        path = folder / file_name(listing["name"], listing["card_url"], digits)
+        if not path.exists():
+            return path
+    raise FileExistsError(name)
+
+
+def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
+    """One git command in the repository."""
+    return subprocess.run(["git", *args], cwd=REPO, check=check, capture_output=True, text=True)
+
+
+def sync_main() -> None:
+    """Require a clean checkout of main, bring it up to date and push anything left over from an earlier failed push."""
+    if git("status", "--porcelain").stdout.strip():
+        raise RuntimeError("the checkout has uncommitted changes; nothing was written")
+    if git("rev-parse", "--abbrev-ref", "HEAD").stdout.strip() != "main":
+        raise RuntimeError("the checkout is not on main; nothing was written")
+    pulled = git("pull", "-q", "--rebase", "origin", "main", check=False)
+    if pulled.returncode:
+        git("rebase", "--abort", check=False)
+        raise RuntimeError(f"could not bring main up to date: {pulled.stderr.strip()[-200:]}")
+    if git("rev-list", "--count", "origin/main..HEAD").stdout.strip() != "0":
+        git("push", "-q", "origin", "main")
 
 
 def main() -> int:
@@ -104,23 +153,36 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--cache", default="/var/lib/a2a-registry-cache.json")
     args = parser.parse_args()
-    folder = REPO / "agents"
-    batch = new_listings(fetch_registry(Path(args.cache)), listed_cards(folder), args.limit)
-    print(f"{len(batch)} new listings{' (dry run, nothing written)' if args.dry else ''}")
-    if args.dry or not batch:
+    lock = os.open(LOCK_PATH, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        os.close(lock)
+        print("another pass is running; nothing done")
         return 0
-    for name, listing in batch:
-        target = folder / name
-        if target.exists():
-            continue
-        target.write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    ident = ["-c", "user.name=CoordinAgent", "-c", "user.email=hello@coordinagent.org"]
-    subprocess.run(["git", "add", "--", *[f"agents/{name}" for name, _ in batch]], cwd=REPO, check=True)
-    message = f"List {len(batch)} agents named in the A2A Registry public listing"
-    subprocess.run(["git", *ident, "commit", "-q", "-m", message], cwd=REPO, check=True)
-    subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=REPO, check=True)
-    subprocess.run(["git", "push", "-q", "origin", "main"], cwd=REPO, check=True)
-    return 0
+    try:
+        folder = REPO / "agents"
+        if not args.dry:
+            sync_main()
+        batch = new_listings(fetch_registry(Path(args.cache)), listed_cards(folder), args.limit)
+        print(f"{len(batch)} new listings{' (dry run, nothing written)' if args.dry else ''}")
+        if args.dry or not batch:
+            return 0
+        written = []
+        for name, listing in batch:
+            target = free_path(folder, name, listing)
+            target.write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            written.append(target)
+        git("add", "--", *[str(path.relative_to(REPO)) for path in written])
+        staged = git("diff", "--cached", "--name-only").stdout.split()
+        if len(staged) != len(written):
+            git("reset", "-q")
+            raise RuntimeError(f"expected {len(written)} staged files, found {len(staged)}; nothing committed")
+        git(*IDENT, "commit", "-q", "-m", f"List {len(written)} agents named in the A2A Registry public listing")
+        sync_main()
+        return 0
+    finally:
+        os.close(lock)
 
 
 if __name__ == "__main__":
