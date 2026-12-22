@@ -147,8 +147,8 @@ def run(repo: str, dry: bool) -> list[str]:
                 if not any(mark in c["body"] and c["user"]["login"] == me for c in comments):
                     text = FAIL_TEXT.format(detail=reason.replace(chr(96) * 3, "'"))
                     gh(f"repos/{repo}/issues/{number}/comments", "-X", "POST", "--input", "-", payload={"body": f"{mark}\n{text}"})
-        except (RuntimeError, KeyError, ValueError) as error:
-            line = f"#{number}: error, {error}"
+        except Exception as error:  # noqa: BLE001 - whatever one request does, the rest of the queue is still handled
+            line = f"#{number}: error, {type(error).__name__}: {str(error)[:150]}"
         report.append(line)
     return report
 

@@ -173,6 +173,28 @@ class RunTests(unittest.TestCase):
         self.assertIn("error", report[1])
 
 
+class ContainmentTests(unittest.TestCase):
+    def test_a_surprising_exception_on_one_request_does_not_stop_the_queue(self):
+        calls = []
+        base = fake_github(calls, ONE)
+
+        def two(*args, payload=None):
+            if args[-1].endswith("&page=1") and "/pulls?" in args[-1]:
+                return [{"number": 1}, {"number": 2}]
+            if args[-1].endswith("/pulls/2"):
+                raise TypeError("'NoneType' object is not iterable")
+            return base(*args, payload=payload)
+        original, original_check = m.gh, m.listing_check
+        m.gh, m.listing_check = two, lambda repo, sha: ("success", "")
+        try:
+            report = m.run("R", True)
+        finally:
+            m.gh, m.listing_check = original, original_check
+        self.assertEqual(len(report), 2)
+        self.assertIn("merge", report[0])
+        self.assertIn("error, TypeError", report[1])
+
+
 class ListingCheckTests(unittest.TestCase):
     def test_a_good_file_passes_and_a_bad_card_fails_with_the_reason(self):
         import base64

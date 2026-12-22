@@ -30,6 +30,8 @@ def problems(data: object) -> list[str]:
             found.append(f"'{key}' is not a field of a listing")
     if isinstance(data.get("name"), str) and len(data["name"]) > 80:
         found.append("'name' is longer than 80 characters")
+    if "note" in data and not isinstance(data["note"], str):
+        found.append("'note' must be text")
     if isinstance(data.get("note"), str) and len(data["note"]) > 200:
         found.append("'note' is longer than 200 characters")
     for key in ("card_url", "registry_url"):
