@@ -18,7 +18,7 @@ class Shape(unittest.TestCase):
         self.assertTrue(any("'colour'" in line for line in found))
 
     def test_card_address_must_be_https(self):
-        data = {k: "x" for k in check_listing.REQUIRED}
+        data = dict.fromkeys(check_listing.REQUIRED, "x")
         data["card_url"] = "http://agent.example/card.json"
         self.assertTrue(any("https" in line for line in check_listing.problems(data)))
 
