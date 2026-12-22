@@ -16,6 +16,7 @@ Usage: merge_listings.py [--dry] [--repo OWNER/NAME] [--report FILE]   (needs th
 import argparse
 import fcntl
 import json
+import os
 import re
 import subprocess
 import sys
@@ -23,6 +24,7 @@ from pathlib import Path
 
 REPO = "CoordinAgent/A2APages.org"
 BRANCH = "main"
+LOCK_PATH = "/var/lock/merge_listings.lock"
 WORKFLOW_PATH = ".github/workflows/checks.yml"
 LISTING_STEP = "Check the listings this pull request adds or changes"
 LISTING_PATH = re.compile(r"agents/[A-Za-z0-9._-]+\.json")
@@ -56,7 +58,8 @@ def gh_all(path: str, key: str | None = None) -> list:
 
 def decide(pr: dict, files: list[dict], total_files: int, blob: dict | None, check: str | None) -> tuple[str, str]:
     """(verdict, reason) for one pull request. files are the changes from main to the head; blob is the file at the head
-    (type and size); check is the checks workflow's verdict: success, failure, or None while it is not finished."""
+    (its git tree entry: type, mode, size and sha, which must match the change);
+    check is the checks workflow's verdict: success, failure, or None while it is not finished."""
     if pr.get("draft"):
         return "person", "the request is a draft"
     if pr["base"]["ref"] != BRANCH:
@@ -68,8 +71,9 @@ def decide(pr: dict, files: list[dict], total_files: int, blob: dict | None, che
         return "person", f"it changes {one['filename']!r}, which is not a listing file"
     if one["status"] != "added":
         return "person", f"it {one['status']} an existing listing ({one['filename']})"
-    if not blob or blob.get("type") != "file" or blob.get("size", 0) > MAX_LISTING_BYTES:
-        return "person", "the listing is not a small plain file"
+    if (not blob or blob.get("type") != "blob" or blob.get("mode") != "100644" or blob.get("sha") != one.get("sha")
+            or blob.get("size", MAX_LISTING_BYTES + 1) > MAX_LISTING_BYTES):
+        return "person", "the listing is not a small regular file (a link or an unknown entry is left to a person)"
     if check == "action_required":
         return "person", "GitHub is holding its check run until a person approves it"
     if check == "success":
@@ -94,8 +98,8 @@ def check_verdict(runs: list[dict], jobs_for) -> str | None:  # noqa: ANN001
     return "success" if steps and all(s["conclusion"] == "success" for s in steps) else "failure"
 
 
-def judge(repo: str, number: int) -> tuple[dict, str, str, str]:
-    """Everything decide() needs for one request, read from GitHub: (request, verdict, reason, head sha)."""
+def judge(repo: str, number: int) -> tuple[dict, str, str, str, str]:
+    """Everything decide() needs for one request, read from GitHub: (request, verdict, reason, head sha, main sha judged against)."""
     pr = gh(f"repos/{repo}/pulls/{number}")
     sha = pr["head"]["sha"]
     base = gh(f"repos/{repo}/commits/{BRANCH}")["sha"]
@@ -103,17 +107,20 @@ def judge(repo: str, number: int) -> tuple[dict, str, str, str]:
     files = compare.get("files", [])
     total = len(files) if len(files) < 100 else 100 + 1
     if compare.get("status") == "behind" or pr.get("mergeable") is False:
-        return pr, "person", "it cannot be merged cleanly into main as it stands", sha
+        return pr, "person", "it cannot be merged cleanly into main as it stands", sha, base
     blob = None
     if len(files) == 1 and LISTING_PATH.fullmatch(files[0]["filename"]) and files[0]["status"] == "added":
-        blob = gh(f"repos/{repo}/contents/{files[0]['filename']}?ref={sha}")
+        tree = gh(f"repos/{repo}/git/trees/{sha}?recursive=1") or {}
+        if not tree.get("truncated"):
+            blob = next((e for e in tree.get("tree", []) if e.get("path") == files[0]["filename"]), None)
     runs = gh_all(f"repos/{repo}/actions/runs?head_sha={sha}&event=pull_request", "workflow_runs")
-    runs = [r for r in runs if r["head_sha"] == sha]
+    runs = [r for r in runs if r["head_sha"] == sha and any(p["number"] == number and p["base"]["sha"] == base
+                                                                  for p in r.get("pull_requests", []))]
 
     def jobs_for(run_id: int) -> list[dict]:
         return gh_all(f"repos/{repo}/actions/runs/{run_id}/jobs", "jobs")
     verdict, reason = decide(pr, files, total, blob, check_verdict(runs, jobs_for))
-    return pr, verdict, reason, sha
+    return pr, verdict, reason, sha, base
 
 
 def run(repo: str, dry: bool) -> list[str]:
@@ -123,8 +130,10 @@ def run(repo: str, dry: bool) -> list[str]:
     for item in gh_all(f"repos/{repo}/pulls?state=open"):
         number = item["number"]
         try:
-            pr, verdict, reason, sha = judge(repo, number)
+            pr, verdict, reason, sha, base = judge(repo, number)
             line = f"#{number} {pr['title'][:60]}: {verdict}, {reason}"
+            if verdict == "merge" and gh(f"repos/{repo}/commits/{BRANCH}")["sha"] != base:
+                verdict, line = "wait", f"#{number} {pr['title'][:60]}: wait, main moved while it was being judged; judged again next pass"
             if verdict == "merge" and not dry:
                 body = {"merge_method": "squash", "sha": sha, "commit_title": f"List {pr['title'][:60]} (#{number})"}
                 gh(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "--input", "-", payload=body)
@@ -145,17 +154,20 @@ def main() -> int:
     parser.add_argument("--repo", default=REPO)
     parser.add_argument("--report", default="")
     args = parser.parse_args()
-    with open(Path("/tmp") / "merge_listings.lock", "w", encoding="utf-8") as lock:
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError:
-            print("another pass is running")
-            return 0
+    lock = os.open(LOCK_PATH, os.O_CREAT | os.O_WRONLY | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print("another pass is running")
+        return 0
+    try:
         report = run(args.repo, args.dry)
+        if args.report:
+            needs = [line for line in report if ": person," in line or ": error," in line]
+            Path(args.report).write_text(("\n".join(needs) or "Nothing needs a person right now.") + "\n", encoding="utf-8")
+    finally:
+        os.close(lock)
     print("\n".join(report) or "no open pull requests")
-    if args.report:
-        needs = [line for line in report if ": person," in line or ": error," in line]
-        Path(args.report).write_text(("\n".join(needs) or "Nothing needs a person right now.") + "\n", encoding="utf-8")
     return 0
 
 

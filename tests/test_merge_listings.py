@@ -7,8 +7,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import merge_listings as m  # noqa: E402
 
 PR = {"draft": False, "base": {"ref": "main"}}
-ONE = [{"filename": "agents/foo-abc123.json", "status": "added"}]
-BLOB = {"type": "file", "size": 300}
+ONE = [{"filename": "agents/foo-abc123.json", "status": "added", "sha": "b1"}]
+BLOB = {"path": "agents/foo-abc123.json", "type": "blob", "mode": "100644", "size": 300, "sha": "b1"}
 RUN = {"id": 5, "path": m.WORKFLOW_PATH, "event": "pull_request", "status": "completed", "conclusion": "success",
        "created_at": "2026-12-22T02:00:00Z"}
 GOOD_JOBS = lambda _id: [{"steps": [{"name": m.LISTING_STEP, "conclusion": "success"}]}]  # noqa: E731
@@ -41,8 +41,11 @@ class DecideTests(unittest.TestCase):
         self.assertEqual(m.decide(PR, [], 0, None, "success")[0], "person")
 
     def test_a_link_or_a_large_file_is_not_a_listing(self):
-        self.assertEqual(m.decide(PR, ONE, 1, {"type": "symlink", "size": 10}, "success")[0], "person")
-        self.assertEqual(m.decide(PR, ONE, 1, {"type": "file", "size": 10**6}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "mode": "120000"}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "mode": "100755"}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "size": 10**6}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, {**BLOB, "sha": "other"}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, {k: v for k, v in BLOB.items() if k != "size"}, "success")[0], "person")
         self.assertEqual(m.decide(PR, ONE, 1, None, "success")[0], "person")
 
 
@@ -81,7 +84,8 @@ def fake_github(calls, files, runs_conclusion="success", comments=None):
             if "/comments" in path:
                 return comments or []
             if "/actions/runs?" in path:
-                return {"workflow_runs": [{**RUN, "head_sha": "abc", "conclusion": runs_conclusion}]}
+                return {"workflow_runs": [{**RUN, "head_sha": "abc", "conclusion": runs_conclusion,
+                                                      "pull_requests": [{"number": 1, "base": {"sha": "basesha"}}]}]}
             if "/jobs" in path:
                 return {"jobs": GOOD_JOBS(0)}
         if path == "user":
@@ -92,8 +96,8 @@ def fake_github(calls, files, runs_conclusion="success", comments=None):
             return {"sha": "basesha"}
         if "/compare/" in path:
             return {"status": "ahead", "files": files}
-        if "/contents/" in path:
-            return BLOB
+        if "/git/trees/" in path:
+            return {"truncated": False, "tree": [BLOB]}
         return None
     return fake
 
@@ -147,6 +151,43 @@ class RunTests(unittest.TestCase):
         report = self.run_with(fake_github(calls, ONE, "action_required"))
         self.assertFalse([a for a, _ in calls if any("approve" in x for x in a)])
         self.assertIn("person", report[0])
+
+    def test_a_run_for_another_request_or_base_does_not_count(self):
+        calls = []
+        base = fake_github(calls, ONE)
+
+        def other(*args, payload=None):
+            answer = base(*args, payload=payload)
+            if isinstance(answer, dict) and "workflow_runs" in answer:
+                answer["workflow_runs"][0]["pull_requests"] = [{"number": 2, "base": {"sha": "basesha"}}]
+            return answer
+        report = self.run_with(other)
+        self.assertFalse([a for a, _ in calls if any("/merge" in x for x in a)])
+        self.assertIn("wait", report[0])
+
+    def test_main_moving_before_the_merge_stops_it(self):
+        calls = []
+        base = fake_github(calls, ONE)
+        seen = []
+
+        def moving(*args, payload=None):
+            if args[-1].endswith("/commits/main"):
+                seen.append(1)
+                return {"sha": "basesha" if len(seen) == 1 else "newer"}
+            return base(*args, payload=payload)
+        report = self.run_with(moving)
+        self.assertFalse([a for a, _ in calls if any("/merge" in x for x in a)])
+        self.assertIn("wait", report[0])
+
+    def test_an_incomplete_tree_is_left_to_a_person(self):
+        calls = []
+        base = fake_github(calls, ONE)
+
+        def truncated(*args, payload=None):
+            if "/git/trees/" in args[-1]:
+                return {"truncated": True, "tree": [BLOB]}
+            return base(*args, payload=payload)
+        self.assertIn("person", self.run_with(truncated)[0])
 
     def test_dry_run_changes_nothing(self):
         calls = []
