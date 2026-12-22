@@ -1,0 +1,5 @@
+{
+ "name": "OAuth Multi-LLM Orchestrator",
+ "card_url": "https://cryptography-google-auth-oauthlib-931267.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

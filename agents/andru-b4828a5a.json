@@ -1,0 +1,5 @@
+{
+ "name": "Andru",
+ "card_url": "https://hs-andru-test.onrender.com/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

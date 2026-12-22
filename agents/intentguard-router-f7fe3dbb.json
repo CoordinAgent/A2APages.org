@@ -1,0 +1,5 @@
+{
+ "name": "IntentGuard Router",
+ "card_url": "https://intentguard.hatchable.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

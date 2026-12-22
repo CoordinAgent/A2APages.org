@@ -1,0 +1,5 @@
+{
+ "name": "FastAPI Auth Token Service",
+ "card_url": "https://fastapi-auth-token-service.getvda.ai/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

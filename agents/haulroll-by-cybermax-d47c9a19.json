@@ -1,0 +1,5 @@
+{
+ "name": "Haulroll by CyberMax",
+ "card_url": "https://haulroll-api.cybermax-tools.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

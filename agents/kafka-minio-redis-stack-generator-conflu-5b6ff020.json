@@ -1,0 +1,5 @@
+{
+ "name": "Kafka + MinIO + Redis Stack Generator (Confluentinc/Cp Kafka)",
+ "card_url": "https://kafka-redis-minio-stack-generator.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

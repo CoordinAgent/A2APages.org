@@ -1,0 +1,5 @@
+{
+ "name": "Link Auditor",
+ "card_url": "https://links.hireanagent.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

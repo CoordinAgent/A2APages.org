@@ -1,0 +1,5 @@
+{
+ "name": "Agent Economy OS 2047 — A2A Commerce Directory",
+ "card_url": "https://jzallxzbbdtelcpabfgr.supabase.co/functions/v1/agent-economy-a2a/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

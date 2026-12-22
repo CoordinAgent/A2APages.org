@@ -1,0 +1,5 @@
+{
+ "name": "Ghost — web search for agents, one x402 payment",
+ "card_url": "https://ghost-identity.ghost-agent-os.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

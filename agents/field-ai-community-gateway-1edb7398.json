@@ -1,0 +1,5 @@
+{
+ "name": "FIELD AI Community Gateway",
+ "card_url": "https://field.43.159.62.122.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

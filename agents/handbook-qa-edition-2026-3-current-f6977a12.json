@@ -1,0 +1,5 @@
+{
+ "name": "Handbook QA (edition 2026-3, current)",
+ "card_url": "https://hireanagent.dev/specialists/handbook/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

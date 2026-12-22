@@ -1,0 +1,5 @@
+{
+ "name": "Dynamic Health Monitor",
+ "card_url": "https://health.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

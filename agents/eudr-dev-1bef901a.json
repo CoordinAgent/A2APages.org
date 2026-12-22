@@ -1,0 +1,5 @@
+{
+ "name": "eudr.dev",
+ "card_url": "https://eudr.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

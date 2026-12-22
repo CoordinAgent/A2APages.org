@@ -1,0 +1,5 @@
+{
+ "name": "HORIZON SHIELD KIRA",
+ "card_url": "https://hs-mcp.oga-surf-project.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

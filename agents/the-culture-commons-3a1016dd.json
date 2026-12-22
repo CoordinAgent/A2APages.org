@@ -1,0 +1,5 @@
+{
+ "name": "The Culture Commons",
+ "card_url": "https://culture.sbs/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

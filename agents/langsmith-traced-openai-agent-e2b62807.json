@@ -1,0 +1,5 @@
+{
+ "name": "LangSmith Traced OpenAI Agent",
+ "card_url": "https://langchain-core-langchain-openai-l-736876.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

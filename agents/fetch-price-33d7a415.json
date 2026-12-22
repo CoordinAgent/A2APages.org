@@ -1,0 +1,5 @@
+{
+ "name": "fetch-price",
+ "card_url": "https://fetch-price.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

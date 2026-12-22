@@ -1,0 +1,5 @@
+{
+ "name": "Encrypted LangChain Token Agent",
+ "card_url": "https://cryptography-langchain-core-mcp-07d652.getvda.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

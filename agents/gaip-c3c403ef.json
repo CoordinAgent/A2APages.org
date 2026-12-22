@@ -1,0 +1,5 @@
+{
+ "name": "GAIP",
+ "card_url": "https://gaip-agent-to-art-prototype-production.up.railway.app/a2a/agentverse/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
