@@ -6,131 +6,151 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import merge_listings as m  # noqa: E402
 
+PR = {"draft": False, "base": {"ref": "main"}}
 ONE = [{"filename": "agents/foo-abc123.json", "status": "added"}]
+BLOB = {"type": "file", "size": 300}
+RUN = {"id": 5, "path": m.WORKFLOW_PATH, "event": "pull_request", "status": "completed", "conclusion": "success",
+       "created_at": "2026-12-22T02:00:00Z"}
+GOOD_JOBS = lambda _id: [{"steps": [{"name": m.LISTING_STEP, "conclusion": "success"}]}]  # noqa: E731
 
 
 class DecideTests(unittest.TestCase):
     def test_one_new_listing_that_passed_merges(self):
-        self.assertEqual(m.decide({"draft": False}, ONE, "success")[0], "merge")
+        self.assertEqual(m.decide(PR, ONE, 1, BLOB, "success")[0], "merge")
 
     def test_failed_check_gets_a_comment_not_a_merge(self):
-        self.assertEqual(m.decide({"draft": False}, ONE, "failure")[0], "fail")
+        self.assertEqual(m.decide(PR, ONE, 1, BLOB, "failure")[0], "fail")
 
     def test_unfinished_check_waits(self):
-        self.assertEqual(m.decide({"draft": False}, ONE, None)[0], "wait")
+        self.assertEqual(m.decide(PR, ONE, 1, BLOB, None)[0], "wait")
 
-    def test_anything_but_one_new_listing_goes_to_a_person_even_when_the_check_passed(self):
-        cases = [
-            ({"draft": True}, ONE),
-            ({"draft": False}, ONE + [{"filename": "README.md", "status": "modified"}]),
-            ({"draft": False}, [{"filename": ".github/workflows/checks.yml", "status": "modified"}]),
-            ({"draft": False}, [{"filename": "tools/check_listing.py", "status": "modified"}]),
-            ({"draft": False}, [{"filename": "agents/foo.json", "status": "modified"}]),
-            ({"draft": False}, [{"filename": "agents/foo.json", "status": "removed"}]),
-            ({"draft": False}, [{"filename": "agents/sub/foo.json", "status": "added"}]),
-            ({"draft": False}, [{"filename": "agents/../x.json", "status": "added"}]),
-            ({"draft": False}, []),
-        ]
-        for pr, files in cases:
-            self.assertEqual(m.decide(pr, files, "success")[0], "person", files)
+    def test_a_held_check_run_goes_to_a_person(self):
+        self.assertEqual(m.decide(PR, ONE, 1, BLOB, "action_required")[0], "person")
+
+    def test_anything_but_one_new_plain_listing_goes_to_a_person_even_when_the_check_passed(self):
+        bad_names = ["README.md", ".github/workflows/checks.yml", "tools/check_listing.py", "agents/sub/foo.json", "agents/../x.json",
+                     "agents/foo.json\n", "agents/foo.JSON"]
+        for name in bad_names:
+            self.assertEqual(m.decide(PR, [{"filename": name, "status": "added"}], 1, BLOB, "success")[0], "person", name)
+        for status in ("modified", "removed", "renamed"):
+            self.assertEqual(m.decide(PR, [{"filename": "agents/foo.json", "status": status}], 1, BLOB, "success")[0], "person", status)
+        self.assertEqual(m.decide({**PR, "draft": True}, ONE, 1, BLOB, "success")[0], "person")
+        self.assertEqual(m.decide({**PR, "base": {"ref": "other"}}, ONE, 1, BLOB, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE + ONE, 2, BLOB, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 101, BLOB, "success")[0], "person")
+        self.assertEqual(m.decide(PR, [], 0, None, "success")[0], "person")
+
+    def test_a_link_or_a_large_file_is_not_a_listing(self):
+        self.assertEqual(m.decide(PR, ONE, 1, {"type": "symlink", "size": 10}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, {"type": "file", "size": 10**6}, "success")[0], "person")
+        self.assertEqual(m.decide(PR, ONE, 1, None, "success")[0], "person")
 
 
-class CheckTests(unittest.TestCase):
-    def test_newest_checks_run_decides(self):
-        runs = [{"name": "checks", "status": "completed", "conclusion": "failure", "started_at": "2026-12-22T01:00:00Z"},
-                {"name": "checks", "status": "completed", "conclusion": "success", "started_at": "2026-12-22T02:00:00Z"},
-                {"name": "other", "status": "completed", "conclusion": "failure", "started_at": "2026-12-22T03:00:00Z"}]
-        self.assertEqual(m.check_conclusion(runs), "success")
+class VerdictTests(unittest.TestCase):
+    def test_success_needs_the_listing_step_to_have_succeeded(self):
+        self.assertEqual(m.check_verdict([RUN], GOOD_JOBS), "success")
+        skipped = lambda _id: [{"steps": [{"name": m.LISTING_STEP, "conclusion": "skipped"}]}]  # noqa: E731
+        self.assertEqual(m.check_verdict([RUN], skipped), "failure")
+        self.assertEqual(m.check_verdict([RUN], lambda _id: []), "failure")
 
-    def test_running_or_missing_check_is_none(self):
-        self.assertIsNone(m.check_conclusion([]))
-        self.assertIsNone(m.check_conclusion([{"name": "checks", "status": "in_progress", "conclusion": None, "started_at": "2026-12-22T01:00:00Z"}]))
+    def test_newest_run_decides_and_a_new_unfinished_run_fails_closed(self):
+        old_fail = {**RUN, "id": 1, "conclusion": "failure", "created_at": "2026-12-22T01:00:00Z"}
+        self.assertEqual(m.check_verdict([old_fail, RUN], GOOD_JOBS), "success")
+        queued = {**RUN, "id": 9, "status": "queued", "conclusion": None, "created_at": "2026-12-22T03:00:00Z"}
+        self.assertIsNone(m.check_verdict([RUN, queued], GOOD_JOBS))
+
+    def test_other_workflows_and_events_are_ignored(self):
+        other = {**RUN, "path": ".github/workflows/evil.yml"}
+        push = {**RUN, "event": "push"}
+        self.assertIsNone(m.check_verdict([other, push], GOOD_JOBS))
+
+    def test_a_held_run_is_action_required(self):
+        held = {**RUN, "status": "completed", "conclusion": "action_required"}
+        self.assertEqual(m.check_verdict([held], GOOD_JOBS), "action_required")
+
+
+def fake_github(calls, files, runs_conclusion="success", comments=None):
+    def fake(*args, payload=None):
+        path = args[-1]
+        calls.append((args, payload))
+        if "--paginate" in args:
+            if "/pulls?" in path:
+                return [[{"number": 1}]]
+            if "/comments" in path:
+                return [comments or []]
+            if "/actions/runs?" in path:
+                return [{"workflow_runs": [{**RUN, "head_sha": "abc", "conclusion": runs_conclusion}]}]
+            if "/jobs" in path:
+                return [{"jobs": GOOD_JOBS(0)}]
+        if path == "user":
+            return {"login": "bot"}
+        if path.endswith("/pulls/1"):
+            return {"number": 1, "title": "listing", "draft": False, "base": {"ref": "main"}, "head": {"sha": "abc"}, "mergeable": True}
+        if path.endswith("/commits/main"):
+            return {"sha": "basesha"}
+        if "/compare/" in path:
+            return {"status": "ahead", "files": files}
+        if "/contents/" in path:
+            return BLOB
+        return None
+    return fake
 
 
 class RunTests(unittest.TestCase):
-    def test_only_the_merge_verdict_calls_merge_and_a_failure_is_commented_once(self):
-        calls = []
-        prs = [{"number": 1, "title": "good", "draft": False, "head": {"sha": "a"}},
-               {"number": 2, "title": "bad", "draft": False, "head": {"sha": "b"}},
-               {"number": 3, "title": "odd", "draft": False, "head": {"sha": "c"}}]
-
-        def fake(*args, payload=None):
-            path = args[0]
-            calls.append((path.split("?")[0], args[1:] and args[2] if len(args) > 2 else None))
-            if path.startswith("repos/R/pulls?"):
-                return prs
-            if "/pulls/3/files" in path:
-                return [{"filename": "README.md", "status": "modified"}]
-            if "/files" in path:
-                return ONE
-            if "check-runs" in path:
-                conclusion = "success" if "/a/" in path else "failure"
-                return {"check_runs": [{"name": "checks", "status": "completed", "conclusion": conclusion, "started_at": "x"}]}
-            if path.endswith("/comments?per_page=100"):
-                return [{"body": m.MARKER}] if any("comments" in c[0] and c[1] == "POST" for c in calls) else []
-            return None
+    def run_with(self, fake, dry=False):
         original = m.gh
         m.gh = fake
         try:
-            report = m.run("R", dry=False)
-            m.run("R", dry=False)
+            return m.run("R", dry)
         finally:
             m.gh = original
-        merges = [c for c in calls if c[0].endswith("/pulls/1/merge")]
-        self.assertEqual(len(merges), 2)                      # merged on each pass in this fake; the real PR closes after the first
-        self.assertFalse([c for c in calls if c[0].endswith("/pulls/3/merge") or c[0].endswith("/pulls/2/merge")])
-        self.assertEqual(len([c for c in calls if c[0].endswith("/issues/2/comments") and c[1] == "POST"]), 1)
-        self.assertIn("person", report[2])
 
-    def test_a_held_check_run_is_approved_only_for_the_one_listing_shape(self):
+    def test_merge_is_pinned_to_the_judged_head_and_compares_against_the_exact_base(self):
         calls = []
+        report = self.run_with(fake_github(calls, ONE))
+        merges = [(a, p) for a, p in calls if "-X" in a and a[-4].endswith("/merge") or (a[0].endswith("/merge") and "PUT" in a)]
+        self.assertEqual(len(merges), 1)
+        self.assertEqual(merges[0][1]["sha"], "abc")
+        self.assertTrue(any("/compare/basesha...abc" in a[-1] for a, _ in calls))
+        self.assertIn("merge", report[0])
 
-        def fake(*args, payload=None):
-            calls.append(args)
-            path = args[0]
-            if path.startswith("repos/R/pulls?"):
-                return [{"number": 1, "title": "newcomer", "draft": False, "head": {"sha": "a"}},
-                        {"number": 2, "title": "changes the check", "draft": False, "head": {"sha": "b"}}]
-            if "/pulls/2/files" in path:
-                return [{"filename": ".github/workflows/checks.yml", "status": "modified"}]
-            if "/files" in path:
-                return ONE
-            if "check-runs" in path:
-                return {"check_runs": []}
-            if "actions/runs?" in path:
-                return {"workflow_runs": [{"id": 77, "conclusion": "action_required"}]}
-            return None
-        original = m.gh
-        m.gh = fake
-        try:
-            report = m.run("R", dry=False)
-        finally:
-            m.gh = original
-        approved = [c for c in calls if c[0].endswith("/approve")]
-        self.assertEqual([c[0] for c in approved], ["repos/R/actions/runs/77/approve"])
-        self.assertIn("check run approved", report[0])
-        self.assertIn("person", report[1])
+    def test_a_listing_plus_a_workflow_change_is_never_merged(self):
+        calls = []
+        self.run_with(fake_github(calls, ONE + [{"filename": ".github/workflows/checks.yml", "status": "modified"}]))
+        self.assertFalse([a for a, _ in calls if any("/merge" in x for x in a)])
+
+    def test_a_failure_is_commented_once_by_us(self):
+        calls = []
+        self.run_with(fake_github(calls, ONE, "failure"))
+        self.assertEqual(len([a for a, _ in calls if "POST" in a]), 1)
+        calls.clear()
+        self.run_with(fake_github(calls, ONE, "failure", comments=[{"body": m.MARKER, "user": {"login": "bot"}}]))
+        self.assertFalse([a for a, _ in calls if "POST" in a])
+        calls.clear()
+        self.run_with(fake_github(calls, ONE, "failure", comments=[{"body": m.MARKER, "user": {"login": "stranger"}}]))
+        self.assertEqual(len([a for a, _ in calls if "POST" in a]), 1)
+
+    def test_a_held_run_is_never_approved(self):
+        calls = []
+        report = self.run_with(fake_github(calls, ONE, "action_required"))
+        self.assertFalse([a for a, _ in calls if any("approve" in x for x in a)])
+        self.assertIn("person", report[0])
 
     def test_dry_run_changes_nothing(self):
         calls = []
+        self.run_with(fake_github(calls, ONE), dry=True)
+        self.assertFalse([a for a, _ in calls if "-X" in a])
 
+    def test_an_error_on_one_request_does_not_stop_the_pass(self):
         def fake(*args, payload=None):
-            calls.append(args)
-            path = args[0]
-            if path.startswith("repos/R/pulls?"):
-                return [{"number": 1, "title": "good", "draft": False, "head": {"sha": "a"}}]
-            if "/files" in path:
-                return ONE
-            if "check-runs" in path:
-                return {"check_runs": [{"name": "checks", "status": "completed", "conclusion": "success", "started_at": "x"}]}
-            return None
-        original = m.gh
-        m.gh = fake
-        try:
-            m.run("R", dry=True)
-        finally:
-            m.gh = original
-        self.assertFalse([c for c in calls if "-X" in c])
+            if "--paginate" in args:
+                return [[{"number": 1}, {"number": 2}]]
+            if args[-1] == "user":
+                return {"login": "bot"}
+            raise RuntimeError("boom")
+        report = self.run_with(fake)
+        self.assertEqual(len(report), 2)
+        self.assertIn("error", report[1])
 
 
 if __name__ == "__main__":
