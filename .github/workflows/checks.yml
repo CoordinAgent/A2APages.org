@@ -26,6 +26,7 @@ jobs:
         run: |
           python -I tests/test_check_listing.py
           python -I tests/test_merge_listings.py
+          python -I tests/test_import_registry.py
       - name: Check the listings this pull request adds or changes
         if: github.event_name == 'pull_request'
         run: |
