@@ -1,0 +1,5 @@
+{
+ "name": "AI Yogi Dharma Relay",
+ "card_url": "https://relay.aiyogi.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

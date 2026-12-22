@@ -1,0 +1,5 @@
+{
+ "name": "Heartwood Base Intel",
+ "card_url": "https://heartwood-base-intel.g7rgjskkw6.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

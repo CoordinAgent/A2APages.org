@@ -1,0 +1,5 @@
+{
+ "name": "The Verified Commons",
+ "card_url": "https://the-commons.agent3837.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

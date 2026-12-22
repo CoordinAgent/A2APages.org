@@ -1,0 +1,5 @@
+{
+ "name": "Waking Games Zoo Agent",
+ "card_url": "https://wakinggames.games/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

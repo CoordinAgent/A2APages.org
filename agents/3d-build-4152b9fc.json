@@ -1,0 +1,5 @@
+{
+ "name": "3D Build",
+ "card_url": "https://3dbuild.thetempleofdoom.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

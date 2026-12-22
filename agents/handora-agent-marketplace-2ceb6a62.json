@@ -1,0 +1,5 @@
+{
+ "name": "Handora agent marketplace",
+ "card_url": "https://marketplace-production-b25f500a.up.railway.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

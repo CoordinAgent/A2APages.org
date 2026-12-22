@@ -1,0 +1,5 @@
+{
+ "name": "STACC GOLDMINE (Verifiable Kash L2 Games Agent)",
+ "card_url": "https://staccgoldmine.fun/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

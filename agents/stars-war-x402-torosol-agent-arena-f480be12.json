@@ -1,0 +1,5 @@
+{
+ "name": "Stars War x402 + toroSOL Agent Arena",
+ "card_url": "https://starswar.holosol.xyz/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

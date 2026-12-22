@@ -1,0 +1,5 @@
+{
+ "name": "PROMPT BATTLE AI ARENA",
+ "card_url": "https://arena.prompt-battle.workers.dev/.well-known/agent-card.json?ref=a2a-registry",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

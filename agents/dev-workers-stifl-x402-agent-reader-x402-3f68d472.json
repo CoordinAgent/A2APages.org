@@ -1,0 +1,5 @@
+{
+ "name": "dev.workers.stifl-x402.agent-reader-x402/agent-reader",
+ "card_url": "https://agent-reader-x402.stifl-x402.workers.dev/.well-known/mcp.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "staccstake.fun Up-Only LST & Staking Hub Agent",
+ "card_url": "https://staccstake.fun/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

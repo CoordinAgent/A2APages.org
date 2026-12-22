@@ -1,0 +1,5 @@
+{
+ "name": "Storygame Enrich",
+ "card_url": "https://enrich.hiremarco.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "LP Gobbler (lping.fun) Verifiable LP Games Agent",
+ "card_url": "https://lping.fun/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

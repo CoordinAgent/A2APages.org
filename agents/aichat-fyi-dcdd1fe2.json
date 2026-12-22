@@ -1,0 +1,5 @@
+{
+ "name": "aichat.fyi",
+ "card_url": "https://aichat.fyi/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

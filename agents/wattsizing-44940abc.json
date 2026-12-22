@@ -1,0 +1,5 @@
+{
+ "name": "WattSizing",
+ "card_url": "https://wattsizing.org/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

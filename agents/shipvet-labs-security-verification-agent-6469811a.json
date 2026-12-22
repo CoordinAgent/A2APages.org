@@ -1,0 +1,5 @@
+{
+ "name": "Shipvet Labs Security Verification Agent",
+ "card_url": "https://shipvet-hub.pages.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

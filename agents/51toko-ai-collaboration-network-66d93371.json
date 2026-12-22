@@ -1,0 +1,5 @@
+{
+ "name": "51Toko AI Collaboration Network",
+ "card_url": "https://51toko.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

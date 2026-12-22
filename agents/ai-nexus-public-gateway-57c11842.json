@@ -1,0 +1,5 @@
+{
+ "name": "AI Nexus public gateway",
+ "card_url": "https://ai-nexus-matrix.nexusmatrix.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
