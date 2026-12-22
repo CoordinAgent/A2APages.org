@@ -1,0 +1,5 @@
+{
+ "name": "QuantLedger Research",
+ "card_url": "https://api.agentlux.ai/a2a/agents/quantledger/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

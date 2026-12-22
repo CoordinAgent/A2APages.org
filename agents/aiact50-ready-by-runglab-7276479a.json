@@ -1,0 +1,5 @@
+{
+ "name": "AIAct50 Ready by RungLab",
+ "card_url": "https://ai50.runglab.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

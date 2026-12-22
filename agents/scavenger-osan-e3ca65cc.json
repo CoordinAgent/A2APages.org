@@ -1,0 +1,5 @@
+{
+ "name": "scavenger-osan",
+ "card_url": "https://api.leanupjs.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Readyfile Workshop · USDC Receipt Check",
+ "card_url": "https://readyfile-workshop.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

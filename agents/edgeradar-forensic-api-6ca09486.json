@@ -1,0 +1,5 @@
+{
+ "name": "EdgeRadar Forensic API",
+ "card_url": "https://edgeradar-x402.edgeradar-x402.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

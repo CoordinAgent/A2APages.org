@@ -1,0 +1,5 @@
+{
+ "name": "Em Miúdos: Brazilian ITCMD, court fees and probate cost data with sources",
+ "card_url": "https://api.emmiudos.com.br/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "HumanShot GEO Probe",
+ "card_url": "https://humanshot.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "zdai 零缺陷智能体",
+ "card_url": "https://zd-ai.net/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

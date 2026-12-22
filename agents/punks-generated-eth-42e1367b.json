@@ -1,0 +1,5 @@
+{
+ "name": "punks.generated.eth",
+ "card_url": "https://punks-generated-eth.enspiration-eth.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

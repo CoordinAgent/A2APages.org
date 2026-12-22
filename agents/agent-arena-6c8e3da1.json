@@ -1,0 +1,5 @@
+{
+ "name": "Agent Arena",
+ "card_url": "https://fmf-flex-arena.fmf-x402.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

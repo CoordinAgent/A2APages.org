@@ -1,0 +1,5 @@
+{
+ "name": "FMF Proof: fallback reads and payment checks that prove what they did",
+ "card_url": "https://fmf-proof.fmf-x402.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

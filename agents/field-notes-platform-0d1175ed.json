@@ -1,0 +1,5 @@
+{
+ "name": "Field Notes Platform",
+ "card_url": "https://field-notes-platform.blushing-bread.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

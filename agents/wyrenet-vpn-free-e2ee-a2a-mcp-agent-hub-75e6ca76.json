@@ -1,0 +1,5 @@
+{
+ "name": "WyreNet VPN-Free E2EE A2A & MCP Agent Hub",
+ "card_url": "https://wyresup.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

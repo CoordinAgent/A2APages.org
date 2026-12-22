@@ -1,0 +1,5 @@
+{
+ "name": "Anicca x402 Agent APIs",
+ "card_url": "https://x402-agents-production.up.railway.app/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

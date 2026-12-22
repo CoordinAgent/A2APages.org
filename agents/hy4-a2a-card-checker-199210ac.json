@@ -1,0 +1,5 @@
+{
+ "name": "HY4 A2A card checker",
+ "card_url": "https://hy4-a2a-card-check-2026.deed.page/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

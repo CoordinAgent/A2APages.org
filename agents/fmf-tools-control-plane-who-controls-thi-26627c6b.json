@@ -1,0 +1,5 @@
+{
+ "name": "FMF Tools Control-plane: who controls this contract? (x402 + MPP, no API key)",
+ "card_url": "https://controlplane-x402.fmf-x402.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

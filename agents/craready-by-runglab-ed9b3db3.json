@@ -1,0 +1,5 @@
+{
+ "name": "CRAReady by RungLab",
+ "card_url": "https://cra.runglab.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

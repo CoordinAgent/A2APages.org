@@ -1,0 +1,5 @@
+{
+ "name": "EIN.LLC",
+ "card_url": "https://ein.llc/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

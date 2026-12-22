@@ -1,0 +1,5 @@
+{
+ "name": "Agents for Lives",
+ "card_url": "https://autonomous-service-provider.agentsforlives.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
