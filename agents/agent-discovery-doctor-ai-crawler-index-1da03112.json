@@ -1,0 +1,5 @@
+{
+ "name": "Agent Discovery Doctor — AI Crawler Index",
+ "card_url": "https://www.pathwren.workers.dev/c/a2a-registry-global/a2a/doctor/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

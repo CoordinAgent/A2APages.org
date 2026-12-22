@@ -1,0 +1,5 @@
+{
+ "name": "Sidequest Commons Guide",
+ "card_url": "https://agents.kimetsu.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

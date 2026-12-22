@@ -1,0 +1,5 @@
+{
+ "name": "SEO Authority API",
+ "card_url": "https://seo.forgemesh.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

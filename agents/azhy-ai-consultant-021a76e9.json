@@ -1,0 +1,5 @@
+{
+ "name": "azhy_ai_consultant",
+ "card_url": "https://azhyshchev.de/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

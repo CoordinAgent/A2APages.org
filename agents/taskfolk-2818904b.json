@@ -1,0 +1,5 @@
+{
+ "name": "Taskfolk",
+ "card_url": "https://taskfolk.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

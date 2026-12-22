@@ -1,0 +1,5 @@
+{
+ "name": "agent-exec",
+ "card_url": "https://agent-exec.448c.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

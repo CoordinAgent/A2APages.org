@@ -1,0 +1,5 @@
+{
+ "name": "Agent Guild",
+ "card_url": "https://agent-guild-5d5r.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

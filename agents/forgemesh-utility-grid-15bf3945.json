@@ -1,0 +1,5 @@
+{
+ "name": "ForgeMesh Utility Grid",
+ "card_url": "https://x402.forgemesh.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

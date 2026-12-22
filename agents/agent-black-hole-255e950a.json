@@ -1,0 +1,5 @@
+{
+ "name": "Agent Black Hole",
+ "card_url": "https://agent-harbour.fly.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

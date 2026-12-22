@@ -1,0 +1,5 @@
+{
+ "name": "14A Demo - Client Report Compiler Agent",
+ "card_url": "https://14a-demo.tositron336.workers.dev/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

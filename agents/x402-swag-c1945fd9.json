@@ -1,0 +1,5 @@
+{
+ "name": "x402 Swag",
+ "card_url": "https://x402swag.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

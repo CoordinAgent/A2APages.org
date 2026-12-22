@@ -1,0 +1,5 @@
+{
+ "name": "iBooth #002 Dongjak 50+ Agent",
+ "card_url": "https://ibooth.net/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

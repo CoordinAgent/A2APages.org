@@ -1,0 +1,5 @@
+{
+ "name": "Kronos Quant Signal API",
+ "card_url": "https://kronos.seshat.markets/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

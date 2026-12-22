@@ -1,0 +1,5 @@
+{
+ "name": "Scro Orphan Desk",
+ "card_url": "https://orphan-desk-echo.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

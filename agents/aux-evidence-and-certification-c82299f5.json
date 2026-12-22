@@ -1,0 +1,5 @@
+{
+ "name": "AUX Evidence and Certification",
+ "card_url": "https://api.aux.prdictionedge.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
