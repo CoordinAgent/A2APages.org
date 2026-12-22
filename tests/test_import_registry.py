@@ -38,6 +38,27 @@ class BatchTests(unittest.TestCase):
         got = ir.new_listings(registry, {"https://a.example/c.json"}, 2)
         self.assertEqual([listing["card_url"] for _, listing in got], ["https://b.example/c.json", "https://c.example/c.json"])
 
+    def test_a_limit_of_zero_or_less_gives_an_empty_batch(self):
+        for limit in (0, -1):
+            self.assertEqual(ir.new_listings([item()], set(), limit), [])
+
+    def test_a_damaged_or_empty_cache_is_not_used(self):
+        import tempfile
+        from unittest import mock
+        answer = {"agents": [item()], "total": 1}
+        with tempfile.TemporaryDirectory() as folder:
+            cache = Path(folder) / "cache.json"
+            for text in ("{not json", "[]", '"x"'):
+                cache.write_text(text, encoding="utf-8")
+                with mock.patch.object(ir.urllib.request, "urlopen"), mock.patch.object(ir.json, "load", return_value=answer):
+                    self.assertEqual(len(ir.fetch_registry(cache)), 1, text)
+
+    def test_an_unexpected_registry_answer_is_an_error_not_a_crash_of_the_cache(self):
+        from unittest import mock
+        with mock.patch.object(ir.urllib.request, "urlopen"), mock.patch.object(ir.json, "load", return_value=["not", "an", "object"]), \
+                self.assertRaises(ValueError):
+            ir.fetch_registry(Path("/nonexistent/cache.json"))
+
     def test_an_entry_that_is_not_an_object_does_not_stop_the_batch(self):
         got = ir.new_listings([None, "x", 3, item()], set(), 10)
         self.assertEqual(len(got), 1)

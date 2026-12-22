@@ -32,13 +32,20 @@ REPO = Path(__file__).resolve().parent.parent
 def fetch_registry(cache: Path) -> list[dict]:
     """The registry's public list of agents, from the cache when it is under CACHE_HOURS old; otherwise one polite pass over its pages."""
     if cache.exists() and time.time() - cache.stat().st_mtime < CACHE_HOURS * 3600:
-        return json.loads(cache.read_text(encoding="utf-8"))
+        try:
+            cached = json.loads(cache.read_text(encoding="utf-8"))
+            if isinstance(cached, list) and cached:
+                return cached
+        except (OSError, ValueError):
+            pass  # a damaged cache is read again from the registry
     agents: list[dict] = []
     for page in range(1, MAX_PAGES + 1):
         request = urllib.request.Request(API.format(page=page), headers={"User-Agent": USER_AGENT})
         with urllib.request.urlopen(request, timeout=30) as reply:  # noqa: S310 - fixed https address
             data = json.load(reply)
-        got = data.get("agents", [])
+        got = data.get("agents") if isinstance(data, dict) else None
+        if not isinstance(got, list):
+            raise ValueError("the registry answered in a shape we do not know")
         agents += got
         if not got or page * 100 >= data.get("total", 0):
             break
@@ -67,6 +74,8 @@ def listing_for(item: dict) -> dict | None:
 def new_listings(registry: list[dict], listed: set[str], limit: int) -> list[tuple[str, dict]]:
     """Up to limit (file name, content) pairs for registry agents not yet listed; each card address once."""
     out, seen = [], set(listed)
+    if limit <= 0:
+        return out
     for item in registry:
         listing = listing_for(item) if isinstance(item, dict) else None
         if listing and listing["card_url"] not in seen:
@@ -106,7 +115,7 @@ def main() -> int:
             continue
         target.write_text(json.dumps(listing, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     ident = ["-c", "user.name=CoordinAgent", "-c", "user.email=hello@coordinagent.org"]
-    subprocess.run(["git", "add", "agents"], cwd=REPO, check=True)
+    subprocess.run(["git", "add", "--", *[f"agents/{name}" for name, _ in batch]], cwd=REPO, check=True)
     message = f"List {len(batch)} agents named in the A2A Registry public listing"
     subprocess.run(["git", *ident, "commit", "-q", "-m", message], cwd=REPO, check=True)
     subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=REPO, check=True)
