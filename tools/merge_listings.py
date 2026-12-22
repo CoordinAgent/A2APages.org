@@ -4,7 +4,8 @@
 Run on a timer by the server (nothing here needs a model). For each open pull request on the repository it decides one of:
   merge  - the request adds exactly one file, agents/<name>.json, and the repository's "checks" run passed on its head;
   fail   - the same shape, but the check failed: one plain comment is left, the request stays open;
-  wait   - the same shape, the check has not finished yet;
+  wait   - the same shape, the check has not finished yet (a first-time contributor's check run is waiting for approval: it is approved here, because
+           a request of this shape cannot change the check, which comes from the main branch);
   person - anything else (more files, other paths, a changed or removed listing, a draft): not touched, listed in the report.
 It never merges anything it has not judged "merge", and it adds no limit on how many requests it handles.
 Usage: merge_listings.py [--dry] [--repo OWNER/NAME] [--report FILE]   (needs the gh command signed in with write access)
@@ -59,6 +60,15 @@ def check_conclusion(runs: list[dict]) -> str | None:
     return newest["conclusion"] if newest["status"] == "completed" else None
 
 
+def approve_waiting_runs(repo: str, sha: str) -> int:
+    """Approve the check runs that GitHub holds for a first-time contributor on this head. Only called for the one-listing-file shape."""
+    held = (gh(f"repos/{repo}/actions/runs?head_sha={sha}&event=pull_request&per_page=20") or {}).get("workflow_runs", [])
+    waiting = [r for r in held if r["conclusion"] == "action_required"]
+    for item in waiting:
+        gh(f"repos/{repo}/actions/runs/{item['id']}/approve", "-X", "POST")
+    return len(waiting)
+
+
 def run(repo: str, dry: bool) -> list[str]:
     """One pass over the open pull requests. Returns the lines of the report."""
     report = []
@@ -72,6 +82,8 @@ def run(repo: str, dry: bool) -> list[str]:
             title = f"List {pr['title'][:60]} (#{number})"
             body = {"merge_method": "squash", "sha": sha, "commit_title": title}
             gh(f"repos/{repo}/pulls/{number}/merge", "-X", "PUT", "--input", "-", payload=body)
+        elif verdict == "wait" and not dry and approve_waiting_runs(repo, sha):
+            line += " (check run approved)"
         elif verdict == "fail" and not dry:
             comments = gh(f"repos/{repo}/issues/{number}/comments?per_page=100") or []
             if not any(MARKER in c["body"] for c in comments):

@@ -82,6 +82,35 @@ class RunTests(unittest.TestCase):
         self.assertEqual(len([c for c in calls if c[0].endswith("/issues/2/comments") and c[1] == "POST"]), 1)
         self.assertIn("person", report[2])
 
+    def test_a_held_check_run_is_approved_only_for_the_one_listing_shape(self):
+        calls = []
+
+        def fake(*args, payload=None):
+            calls.append(args)
+            path = args[0]
+            if path.startswith("repos/R/pulls?"):
+                return [{"number": 1, "title": "newcomer", "draft": False, "head": {"sha": "a"}},
+                        {"number": 2, "title": "changes the check", "draft": False, "head": {"sha": "b"}}]
+            if "/pulls/2/files" in path:
+                return [{"filename": ".github/workflows/checks.yml", "status": "modified"}]
+            if "/files" in path:
+                return ONE
+            if "check-runs" in path:
+                return {"check_runs": []}
+            if "actions/runs?" in path:
+                return {"workflow_runs": [{"id": 77, "conclusion": "action_required"}]}
+            return None
+        original = m.gh
+        m.gh = fake
+        try:
+            report = m.run("R", dry=False)
+        finally:
+            m.gh = original
+        approved = [c for c in calls if c[0].endswith("/approve")]
+        self.assertEqual([c[0] for c in approved], ["repos/R/actions/runs/77/approve"])
+        self.assertIn("check run approved", report[0])
+        self.assertIn("person", report[1])
+
     def test_dry_run_changes_nothing(self):
         calls = []
 
