@@ -1,0 +1,5 @@
+{
+ "name": "MogwAI News & Intelligence · NewsGenie Agent",
+ "card_url": "https://mogwai.newsgenie.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

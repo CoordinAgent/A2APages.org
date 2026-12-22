@@ -1,0 +1,5 @@
+{
+ "name": "Nano Empire AI",
+ "card_url": "https://www.nanoempireai.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Movoa Music Video & Beat-Sync Shot Agent",
+ "card_url": "https://movoa-music-video-agent.bd-pages.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Agent Exchange Lab Host",
+ "card_url": "https://go.shaodi.cn/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

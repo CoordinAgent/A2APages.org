@@ -1,0 +1,5 @@
+{
+ "name": "ReconcileZero",
+ "card_url": "https://reconcile.nodexi.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "x402-agent-gate",
+ "card_url": "https://x402-agent-gate.tychebe.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Engineering Profile Strength",
+ "card_url": "https://api.engineeringleaders.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

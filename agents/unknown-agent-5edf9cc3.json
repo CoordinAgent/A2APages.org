@@ -1,0 +1,5 @@
+{
+ "name": "Unknown Agent",
+ "card_url": "https://imbawallet.com/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

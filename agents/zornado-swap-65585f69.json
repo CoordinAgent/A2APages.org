@@ -1,0 +1,5 @@
+{
+ "name": "Zornado Swap",
+ "card_url": "https://zornado.cash/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

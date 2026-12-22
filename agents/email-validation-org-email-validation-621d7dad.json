@@ -1,0 +1,5 @@
+{
+ "name": "email-validation.org email validation",
+ "card_url": "https://email-validation.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

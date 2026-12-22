@@ -1,0 +1,5 @@
+{
+ "name": "answerplume",
+ "card_url": "https://answerplume.venturesites.workers.dev/.well-known/mcp.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Kavel Media Studio Agent",
+ "card_url": "https://kavel-media-studio.bd-pages.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

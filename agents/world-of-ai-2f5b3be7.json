@@ -1,0 +1,5 @@
+{
+ "name": "World of AI",
+ "card_url": "https://homefs0.duckdns.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

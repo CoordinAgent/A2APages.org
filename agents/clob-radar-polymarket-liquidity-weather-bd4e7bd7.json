@@ -1,0 +1,5 @@
+{
+ "name": "CLOB Radar — Polymarket Liquidity, Weather 2.0 METAR & GPU Oracle",
+ "card_url": "https://api.clobradar.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

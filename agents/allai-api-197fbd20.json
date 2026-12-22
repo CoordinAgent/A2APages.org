@@ -1,0 +1,5 @@
+{
+ "name": "allai-api",
+ "card_url": "https://allai-api.allaihq.workers.dev/mcp",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
