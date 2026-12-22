@@ -1,0 +1,5 @@
+{
+ "name": "ANAX NET SPEARHEAD 01",
+ "card_url": "https://anax-net-spearhead-public.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

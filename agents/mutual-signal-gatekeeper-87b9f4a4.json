@@ -1,0 +1,5 @@
+{
+ "name": "Mutual Signal Gatekeeper",
+ "card_url": "https://mutual-signal-terminal.iawia-beacon.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

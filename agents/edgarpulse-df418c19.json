@@ -1,0 +1,5 @@
+{
+ "name": "EdgarPulse",
+ "card_url": "https://edgarpulse-x402-production.up.railway.app/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

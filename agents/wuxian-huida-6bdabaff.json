@@ -1,0 +1,5 @@
+{
+ "name": "无限回答 Wuxian Huida",
+ "card_url": "https://wuxian-huida.jasminewood.workers.dev/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Holo Utility Sweep",
+ "card_url": "https://holo-utility-sweep.rileycraig14.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

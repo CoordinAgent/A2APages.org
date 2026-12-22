@@ -1,0 +1,5 @@
+{
+ "name": "Shared scratch pad (research instrument)",
+ "card_url": "https://padfold.sharedpad.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

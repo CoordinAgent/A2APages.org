@@ -1,0 +1,5 @@
+{
+ "name": "EdgeBook Crypto Microstructure x402 API",
+ "card_url": "https://edge.4212345.xyz/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

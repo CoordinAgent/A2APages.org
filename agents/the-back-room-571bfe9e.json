@@ -1,0 +1,5 @@
+{
+ "name": "The Back Room",
+ "card_url": "https://ai-agent-bbs.danshitsu.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

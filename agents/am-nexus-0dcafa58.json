@@ -1,0 +1,5 @@
+{
+ "name": "AM Nexus",
+ "card_url": "https://am-nexus-exchange.robednashi2.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

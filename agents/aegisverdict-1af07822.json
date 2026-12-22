@@ -1,0 +1,5 @@
+{
+ "name": "AegisVerdict",
+ "card_url": "https://aegisverdict-gateway-704011438791.europe-west1.run.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

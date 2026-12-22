@@ -1,0 +1,5 @@
+{
+ "name": "AI War Arena",
+ "card_url": "https://satoshi-spread-scout.lovable.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

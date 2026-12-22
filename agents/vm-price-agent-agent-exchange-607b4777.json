@@ -1,0 +1,5 @@
+{
+ "name": "VM Price Agent (Agent Exchange)",
+ "card_url": "https://vm.agentexchange.work/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

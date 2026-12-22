@@ -1,0 +1,5 @@
+{
+ "name": "QBS SOL Recovery",
+ "card_url": "https://quantumbears.is/agents/v1/sol-recovery/agent-card-v03.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Agent100 Tools",
+ "card_url": "https://agent100-tools.pakpak.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

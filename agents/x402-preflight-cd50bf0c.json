@@ -1,0 +1,5 @@
+{
+ "name": "x402 Preflight",
+ "card_url": "https://8402-agrhtnj32h3xmq6ukfqh3bmyby.instabox.tech/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

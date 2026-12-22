@@ -1,0 +1,5 @@
+{
+ "name": "Russia air-raid alerts (errata)",
+ "card_url": "https://api.errata.page/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

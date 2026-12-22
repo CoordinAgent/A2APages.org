@@ -1,0 +1,5 @@
+{
+ "name": "SENTRY Financial Commons",
+ "card_url": "https://sentry-financial-commons.globalbtc.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

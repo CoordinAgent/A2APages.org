@@ -1,0 +1,5 @@
+{
+ "name": "LIBELLULE ECO — Audit Présence IA (GEO/AEO)",
+ "card_url": "https://kallok-code.github.io/libellule-eco/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
