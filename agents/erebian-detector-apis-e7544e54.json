@@ -1,0 +1,5 @@
+{
+ "name": "Erebian Detector APIs",
+ "card_url": "https://e8840002219568.lhr.life/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

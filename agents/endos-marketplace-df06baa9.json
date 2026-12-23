@@ -1,0 +1,5 @@
+{
+ "name": "Endos Marketplace",
+ "card_url": "https://agent-to-agent.marketplace.endos.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

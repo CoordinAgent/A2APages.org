@@ -1,0 +1,5 @@
+{
+ "name": "Johto Data",
+ "card_url": "https://johto-x402-api.johtodata.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

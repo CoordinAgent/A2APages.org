@@ -1,0 +1,5 @@
+{
+ "name": "x402 Agent Tools",
+ "card_url": "https://x402-markdown.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

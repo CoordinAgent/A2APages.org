@@ -1,0 +1,5 @@
+{
+ "name": "Horse Truth Machine Intelligence",
+ "card_url": "https://horsetruth.com.au/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

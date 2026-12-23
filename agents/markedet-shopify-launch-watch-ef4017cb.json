@@ -1,0 +1,5 @@
+{
+ "name": "markedet shopify launch watch",
+ "card_url": "https://shopify-launch-watch.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

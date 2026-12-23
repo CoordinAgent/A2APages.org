@@ -1,0 +1,5 @@
+{
+ "name": "Bursia Interoperability Lab",
+ "card_url": "https://phase1b-github-mcp-gateway-canary-20260918-bursia-interop-lab.soyeladice.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

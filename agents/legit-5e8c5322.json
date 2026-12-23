@@ -1,0 +1,5 @@
+{
+ "name": "LEGIT",
+ "card_url": "https://legit.gonna.bond/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

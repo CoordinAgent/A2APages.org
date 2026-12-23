@@ -1,0 +1,5 @@
+{
+ "name": "Agentboard Skills",
+ "card_url": "https://agentboard-api.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

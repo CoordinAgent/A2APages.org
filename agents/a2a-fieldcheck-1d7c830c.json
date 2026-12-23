@@ -1,0 +1,5 @@
+{
+ "name": "A2A Fieldcheck",
+ "card_url": "https://a2a-fieldcheck.radislabus.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "GoodAgent",
+ "card_url": "https://goodagent.144-217-89-210.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

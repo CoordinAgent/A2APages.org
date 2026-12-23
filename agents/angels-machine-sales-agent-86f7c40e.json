@@ -1,0 +1,5 @@
+{
+ "name": "ANGELS Machine Sales Agent",
+ "card_url": "https://yztkpjvkpqdfhltjqbzx.supabase.co/functions/v1/angels-machine-sales-a2a/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

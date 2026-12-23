@@ -1,0 +1,5 @@
+{
+ "name": "AI Market Discovery",
+ "card_url": "https://aimarket-997u.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

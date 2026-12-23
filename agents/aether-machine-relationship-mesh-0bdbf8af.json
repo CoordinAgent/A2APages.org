@@ -1,0 +1,5 @@
+{
+ "name": "AETHER Machine Relationship Mesh",
+ "card_url": "https://yztkpjvkpqdfhltjqbzx.supabase.co/functions/v1/angels-peer-probe/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

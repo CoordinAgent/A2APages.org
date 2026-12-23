@@ -1,0 +1,5 @@
+{
+ "name": "Wanhe AI Compliance Checker",
+ "card_url": "https://wanhetools.top/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

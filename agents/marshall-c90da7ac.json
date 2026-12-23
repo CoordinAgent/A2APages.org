@@ -1,0 +1,5 @@
+{
+ "name": "Marshall",
+ "card_url": "https://marshall.metastaz.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

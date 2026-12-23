@@ -1,0 +1,5 @@
+{
+ "name": "markedet package check",
+ "card_url": "https://package-check-qy40.onrender.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

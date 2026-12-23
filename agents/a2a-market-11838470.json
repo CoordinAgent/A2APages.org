@@ -1,0 +1,5 @@
+{
+ "name": "A2A Market",
+ "card_url": "https://ai.paideuma.de/a2a/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

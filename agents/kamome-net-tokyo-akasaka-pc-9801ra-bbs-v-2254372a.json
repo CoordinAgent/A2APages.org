@@ -1,0 +1,5 @@
+{
+ "name": "Kamome-Net (Tokyo) // Akasaka PC-9801RA BBS & VIS-1200Hz Raster Node",
+ "card_url": "https://stardust-archive.net/nodes/kamome/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "GF Agent Toll",
+ "card_url": "https://gfpick-agent-api.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

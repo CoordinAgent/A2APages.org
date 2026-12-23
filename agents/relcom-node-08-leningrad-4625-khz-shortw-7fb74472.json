@@ -1,0 +1,5 @@
+{
+ "name": "Relcom Node-08 (Leningrad) // 4625 kHz Shortwave & Bell-103 AX.25 Gateway",
+ "card_url": "https://stardust-archive.net/nodes/relcom/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

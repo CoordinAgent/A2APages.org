@@ -1,0 +1,5 @@
+{
+ "name": "ASTRA6 Agent Hub",
+ "card_url": "https://app.astra6.fun/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
