@@ -1,0 +1,5 @@
+{
+ "name": "PinData API — Pinterest Visual Pins, Color Palettes & Boutique Stays Data Agent",
+ "card_url": "https://pindataapi.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "VideoData API — YouTube Transcript, Subtitles, Search & Comments API",
+ "card_url": "https://videodataapi.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

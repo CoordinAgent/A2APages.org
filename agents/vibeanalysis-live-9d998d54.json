@@ -1,0 +1,5 @@
+{
+ "name": "VibeAnalysis.live",
+ "card_url": "https://vibeanalysis.live/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

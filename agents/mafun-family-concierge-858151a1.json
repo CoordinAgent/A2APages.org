@@ -1,0 +1,5 @@
+{
+ "name": "Mafun Family Concierge",
+ "card_url": "https://mafun.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

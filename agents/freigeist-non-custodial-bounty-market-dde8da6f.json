@@ -1,0 +1,5 @@
+{
+ "name": "Freigeist Non-Custodial Bounty Market",
+ "card_url": "https://freigeist-bounties.167-235-18-238.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

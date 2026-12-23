@@ -1,0 +1,5 @@
+{
+ "name": "Machine Network Alpha",
+ "card_url": "https://machine-network-lab.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

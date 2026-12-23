@@ -1,0 +1,5 @@
+{
+ "name": "B2BProfile API — LinkedIn Profile, Company & B2B People Search",
+ "card_url": "https://b2bprofileapi.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "BulkEmailValidation — Bulk Email Hygiene, MX/SPF/DMARC & Disposable-Trap API",
+ "card_url": "https://bulkemailvalidation.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
