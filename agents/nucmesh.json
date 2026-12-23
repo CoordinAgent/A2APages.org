@@ -1,0 +1,10 @@
+{
+  "name": "Nucmesh",
+  "card_url": "https://nucmesh.com/.well-known/agent-card.json",
+  "note": "A2A 1.0 JSON-RPC agent at https://nucmesh.com/a2a for verified public data, with Ed25519-signed receipts."
+}
+
+
+
+
+
