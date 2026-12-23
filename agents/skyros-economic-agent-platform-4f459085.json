@@ -1,0 +1,5 @@
+{
+ "name": "SKYROS Economic Agent Platform",
+ "card_url": "https://vlgibwclecuhnnrgycnx.supabase.co/functions/v1/cerberrus-network-api/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

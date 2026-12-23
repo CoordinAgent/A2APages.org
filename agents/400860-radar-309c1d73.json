@@ -1,0 +1,5 @@
+{
+ "name": "400860 Radar",
+ "card_url": "https://api.400860.xyz/.well-known/ai-plugin.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

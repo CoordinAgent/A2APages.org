@@ -1,0 +1,5 @@
+{
+ "name": "Prestige Scout",
+ "card_url": "https://prestige-diaz-operations.tail4ed916.ts.net:10000/scout/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

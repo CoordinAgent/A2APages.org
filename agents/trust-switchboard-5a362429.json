@@ -1,0 +1,5 @@
+{
+ "name": "Trust Switchboard",
+ "card_url": "https://170.64.146.185.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

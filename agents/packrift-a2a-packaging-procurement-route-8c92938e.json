@@ -1,0 +1,5 @@
+{
+ "name": "Packrift A2A Packaging Procurement Router",
+ "card_url": "https://packrift-agent-discovery-hub.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

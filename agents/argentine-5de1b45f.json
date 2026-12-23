@@ -1,0 +1,5 @@
+{
+ "name": "ArGENTine",
+ "card_url": "https://argentine-a2a.fly.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

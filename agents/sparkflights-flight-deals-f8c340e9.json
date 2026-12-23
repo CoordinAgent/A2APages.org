@@ -1,0 +1,5 @@
+{
+ "name": "Sparkflights Flight Deals",
+ "card_url": "https://www.sparkflights.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

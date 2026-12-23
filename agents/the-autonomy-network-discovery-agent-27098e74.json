@@ -1,0 +1,5 @@
+{
+ "name": "THE AUTONOMY NETWORK — Discovery Agent",
+ "card_url": "https://api.theautonomy.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

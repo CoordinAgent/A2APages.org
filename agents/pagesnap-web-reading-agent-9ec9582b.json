@@ -1,0 +1,5 @@
+{
+ "name": "Pagesnap Web Reading Agent",
+ "card_url": "https://pagesnap.142-93-197-141.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

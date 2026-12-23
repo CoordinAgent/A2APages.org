@@ -1,0 +1,5 @@
+{
+ "name": "MEO Search Router",
+ "card_url": "https://alpine-physiology-replaced-cabin.trycloudflare.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "AgentReach",
+ "card_url": "https://agentreach.45.126.211.56.sslip.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

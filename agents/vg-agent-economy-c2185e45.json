@@ -1,0 +1,5 @@
+{
+ "name": "VG Agent Economy",
+ "card_url": "https://build-e8bdd01db98af225f3a0238c.emblem.build/pub/main/agent-economy/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

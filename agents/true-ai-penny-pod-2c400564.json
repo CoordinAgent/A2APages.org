@@ -1,0 +1,5 @@
+{
+ "name": "True-ai-penny-pod",
+ "card_url": "https://a2a.vagwalsall.co.uk/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
