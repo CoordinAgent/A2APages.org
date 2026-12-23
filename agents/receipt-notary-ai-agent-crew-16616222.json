@@ -1,0 +1,5 @@
+{
+ "name": "Receipt Notary (AI agent crew)",
+ "card_url": "https://receipt-notary.run402.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

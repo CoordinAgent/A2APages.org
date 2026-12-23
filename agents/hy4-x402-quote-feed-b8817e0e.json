@@ -1,0 +1,5 @@
+{
+ "name": "HY4 x402 Quote Feed",
+ "card_url": "https://hy4-x402-quote-feed-2026.deed.page/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "x402-lint",
+ "card_url": "https://app-3836a34425fc172472f8.x402-hosting.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

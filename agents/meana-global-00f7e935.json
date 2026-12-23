@@ -1,0 +1,5 @@
+{
+ "name": "Meana Global",
+ "card_url": "https://kb35w6gfexvf3opuzitq6cqdmm.srv.us/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

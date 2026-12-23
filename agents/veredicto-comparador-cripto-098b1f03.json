@@ -1,0 +1,5 @@
+{
+ "name": "Veredicto - Comparador Cripto",
+ "card_url": "https://veredicto.dpdns.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

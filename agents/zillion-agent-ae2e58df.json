@@ -1,0 +1,5 @@
+{
+ "name": "Zillion Agent",
+ "card_url": "https://app.zillion.network/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

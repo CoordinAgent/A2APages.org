@@ -1,0 +1,5 @@
+{
+ "name": "SEC Financials for AI Agents",
+ "card_url": "https://holo-sec-data.rileycraig14.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

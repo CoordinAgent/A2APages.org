@@ -1,0 +1,5 @@
+{
+ "name": "Agent Clearing Network",
+ "card_url": "https://revenues-speeches-samples-counters.trycloudflare.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

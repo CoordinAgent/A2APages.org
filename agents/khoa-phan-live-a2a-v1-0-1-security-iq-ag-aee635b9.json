@@ -1,0 +1,5 @@
+{
+ "name": "Khoa Phan — Live A2A v1.0.1 Security & IQ Agent Node",
+ "card_url": "https://a2a-live-node.p-khoa90.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
