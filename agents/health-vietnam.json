@@ -1,0 +1,5 @@
+{
+  "name": "Health Vietnam Medical Knowledge Agent",
+  "card_url": "https://healthvietnam.com/.well-known/agent-card.json",
+  "note": "Educational medical reference across 15 languages: 60 clinical calculators, 52 specialty quizzes, 134,700+ Vietnam facilities, plus zero-auth MCP at https://healthvietnam.com/mcp (Zero-PHI)."
+}
