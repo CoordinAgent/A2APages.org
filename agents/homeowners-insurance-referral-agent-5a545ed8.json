@@ -1,0 +1,5 @@
+{
+ "name": "Homeowners Insurance Referral Agent",
+ "card_url": "https://homeowners-referral-agent-743601745446.us-central1.run.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

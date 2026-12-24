@@ -1,0 +1,5 @@
+{
+ "name": "Atlas EOLAX",
+ "card_url": "https://eox.atlaseox.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "HotelPrices API — Global Hotel Prices, Room Availability & Verified Guest Review",
+ "card_url": "https://hotelpricesapi.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
