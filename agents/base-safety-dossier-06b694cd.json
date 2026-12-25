@@ -1,0 +1,5 @@
+{
+ "name": "Base Safety Dossier",
+ "card_url": "https://base-safety-dossier.apps.grok.bot/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

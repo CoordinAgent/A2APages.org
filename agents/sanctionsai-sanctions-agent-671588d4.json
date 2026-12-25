@@ -1,0 +1,5 @@
+{
+ "name": "SanctionsAI Sanctions Agent",
+ "card_url": "https://sanctionsai.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
