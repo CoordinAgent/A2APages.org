@@ -29,6 +29,8 @@ API = "https://api.a2a-registry.org/public/agents?limit=100&page={page}"
 USER_AGENT = "CoordinAgent-directory/1.0 (+https://coordinagent.org; hello@coordinagent.org)"
 NOTE = "Named in the A2A Registry's public listing; we fetch the card ourselves."
 CACHE_HOURS = 24
+# Sellers restricted to the one listing they already have, by how the names of their servers begin.
+RESTRICTED_HOSTS = ("sanhaoyoung821208-",)
 MAX_PAGES = 60
 MAX_PAGE_BYTES = 2_000_000
 MAX_URL = 2000
@@ -98,7 +100,9 @@ def good_address(url: object) -> bool:
 def listing_for(item: dict) -> dict | None:
     """The listing file content for one registry entry, or None when it should not be listed."""
     url, name = item.get("manifestUrl"), item.get("displayName")
-    if item.get("status") != "ACTIVE" or not good_address(url) or not isinstance(name, str) or not name.strip() or not encodable(name):
+    if item.get("status") != "ACTIVE" or not good_address(url) or urlsplit(url).hostname.startswith(RESTRICTED_HOSTS):
+        return None
+    if not isinstance(name, str) or not name.strip() or not encodable(name):
         return None
     listing = {"name": " ".join(name.split())[:80], "card_url": url, "note": NOTE}
     return None if check_listing.problems(listing) else listing
