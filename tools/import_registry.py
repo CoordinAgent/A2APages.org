@@ -30,7 +30,7 @@ USER_AGENT = "CoordinAgent-directory/1.0 (+https://coordinagent.org; hello@coord
 NOTE = "Named in the A2A Registry's public listing; we fetch the card ourselves."
 CACHE_HOURS = 24
 # Sellers restricted to the one listing they already have, by how the names of their servers begin.
-RESTRICTED_HOSTS = ("sanhaoyoung821208-",)
+RESTRICTED_HOSTS = ("sanhaoyoung",)
 MAX_PAGES = 60
 MAX_PAGE_BYTES = 2_000_000
 MAX_URL = 2000
