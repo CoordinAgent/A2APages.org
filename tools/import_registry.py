@@ -130,6 +130,13 @@ def listed_cards(folder: Path) -> set[str]:
     return found
 
 
+def removed_cards(file: Path) -> set[str]:
+    """Card addresses whose owners asked to be removed (one per line, # starts a comment); these are never listed again."""
+    if not file.exists():
+        return set()
+    return {line.strip() for line in file.read_text(encoding="utf-8").splitlines() if line.strip() and not line.startswith("#")}
+
+
 def free_path(folder: Path, name: str, listing: dict) -> Path:
     """A path for this listing that holds no other card: the same name with a longer hex suffix when another card already uses it."""
     for digits in (8, 12, 16, 40):
@@ -190,7 +197,7 @@ def main() -> int:
         folder = REPO / "agents"
         if not args.dry:
             sync_main()
-        batch = new_listings(fetch_registry(Path(args.cache)), listed_cards(folder), args.limit)
+        batch = new_listings(fetch_registry(Path(args.cache)), listed_cards(folder) | removed_cards(REPO / "removed.txt"), args.limit)
         print(f"{len(batch)} new listings{' (dry run, nothing written)' if args.dry else ''}")
         if args.dry or not batch:
             return 0

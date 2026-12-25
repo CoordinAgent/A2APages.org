@@ -16,6 +16,13 @@ def item(name="Nexora", url="https://nexora.example/agent-card.json", status="AC
 
 
 class ListingTests(unittest.TestCase):
+    def test_a_removed_card_is_not_listed_again(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "removed.txt"
+            self.assertEqual(ir.removed_cards(file), set())
+            file.write_text("# asked to be removed\n" + item()["manifestUrl"] + "\n", encoding="utf-8")
+            self.assertEqual(ir.new_listings([item()], ir.removed_cards(file), 5), [])
+
     def test_a_good_entry_becomes_a_listing_with_only_name_address_and_note(self):
         listing = ir.listing_for(item())
         self.assertEqual(set(listing), {"name", "card_url", "note"})
