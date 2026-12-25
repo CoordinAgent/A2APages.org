@@ -1,0 +1,5 @@
+{
+ "name": "keo-udvi-ebp-coordinator",
+ "card_url": "https://kintsugiethosomni-keo-udvi-ebp-a2a.hf.space/.well-known/agent-card.json",
+ "note": "Found through a public Hugging Face Space that serves this card; we fetch the card ourselves."
+}

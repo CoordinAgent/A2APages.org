@@ -1,0 +1,5 @@
+{
+ "name": "Utopia Water",
+ "card_url": "https://daniells-utopia-water-a2a.hf.space/.well-known/agent-card.json",
+ "note": "Found through a public Hugging Face Space that serves this card; we fetch the card ourselves."
+}
