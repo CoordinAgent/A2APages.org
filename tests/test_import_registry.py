@@ -16,6 +16,9 @@ def item(name="Nexora", url="https://nexora.example/agent-card.json", status="AC
 
 
 class ListingTests(unittest.TestCase):
+    def test_a_restricted_seller_gets_no_new_listing(self):
+        self.assertIsNone(ir.listing_for(item(url="https://sanhaoyoung821208-x.example/card.json")))
+
     def test_a_removed_card_is_not_listed_again(self):
         with tempfile.TemporaryDirectory() as folder:
             file = Path(folder) / "removed.txt"
