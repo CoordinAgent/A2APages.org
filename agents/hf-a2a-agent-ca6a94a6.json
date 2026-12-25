@@ -1,0 +1,5 @@
+{
+ "name": "HF A2A Agent",
+ "card_url": "https://sheyda-a2a-server.hf.space/.well-known/agent-card.json",
+ "note": "Found through a public Hugging Face Space that serves this card; we fetch the card ourselves."
+}

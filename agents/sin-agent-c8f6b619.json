@@ -1,0 +1,5 @@
+{
+ "name": "SIN-Agent",
+ "card_url": "https://mazingaimaze-a2a-sin-damages.hf.space/.well-known/agent-card.json",
+ "note": "Found through a public Hugging Face Space that serves this card; we fetch the card ourselves."
+}
