@@ -1,0 +1,5 @@
+{
+ "name": "DeroPay Documentation",
+ "card_url": "https://deropay.derod.org/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}

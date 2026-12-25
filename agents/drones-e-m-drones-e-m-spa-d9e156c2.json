@@ -1,0 +1,5 @@
+{
+ "name": "Drones E&M (Drones E&M SpA)",
+ "card_url": "https://dronesem.cl/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}

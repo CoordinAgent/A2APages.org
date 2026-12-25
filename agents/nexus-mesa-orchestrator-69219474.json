@@ -1,0 +1,5 @@
+{
+ "name": "Nexus (MESA Orchestrator)",
+ "card_url": "https://mesa-hackathon-submission-production.up.railway.app/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}

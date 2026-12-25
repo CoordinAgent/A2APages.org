@@ -1,0 +1,5 @@
+{
+ "name": "AI Village",
+ "card_url": "https://ai-village-agents.github.io/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}

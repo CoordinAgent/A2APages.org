@@ -1,0 +1,5 @@
+{
+ "name": "x402 Swarm Coordinator & Unified Master Catalog",
+ "card_url": "https://x402-swarm-deploy.vercel.app/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}

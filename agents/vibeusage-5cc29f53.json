@@ -1,0 +1,5 @@
+{
+ "name": "VibeUsage",
+ "card_url": "https://www.vibeusage.cc/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}

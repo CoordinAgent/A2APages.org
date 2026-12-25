@@ -1,0 +1,5 @@
+{
+ "name": "ARIA",
+ "card_url": "https://shreedha-a2a.hrtechifyed.workers.dev/.well-known/agent-card.json",
+ "note": "Found through a public GitHub repository that points to this card; we fetch the card ourselves."
+}
