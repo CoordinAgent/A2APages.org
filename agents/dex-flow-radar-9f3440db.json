@@ -1,0 +1,5 @@
+{
+ "name": "DEX Flow Radar",
+ "card_url": "https://dex-flow-radar.apps.grok.bot/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

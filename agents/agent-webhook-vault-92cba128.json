@@ -1,0 +1,5 @@
+{
+ "name": "agent-webhook-vault",
+ "card_url": "https://agent-webhook-vault.tychebe.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

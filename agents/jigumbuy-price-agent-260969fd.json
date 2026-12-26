@@ -1,0 +1,5 @@
+{
+ "name": "지금사 가격 에이전트 (jigumbuy price agent)",
+ "card_url": "https://jigumbuy.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

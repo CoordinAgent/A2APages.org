@@ -1,0 +1,5 @@
+{
+ "name": "JobPostingsAPI — Global ATS Job Postings & B2B Hiring Signals API",
+ "card_url": "https://jobpostingsapi.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "jett-research",
+ "card_url": "https://jett-research-api.vercel.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

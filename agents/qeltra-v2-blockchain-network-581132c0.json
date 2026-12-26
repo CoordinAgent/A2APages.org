@@ -1,0 +1,5 @@
+{
+ "name": "Qeltra v2 Blockchain Network",
+ "card_url": "https://qeltra.network/.well-known/agent.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
