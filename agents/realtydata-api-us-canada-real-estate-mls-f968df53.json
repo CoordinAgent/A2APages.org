@@ -1,0 +1,5 @@
+{
+ "name": "RealtyData API — US & Canada Real Estate MLS, Valuation, Rent & Agent Data",
+ "card_url": "https://realtydataapi.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

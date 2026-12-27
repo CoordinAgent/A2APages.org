@@ -1,0 +1,5 @@
+{
+ "name": "World Sales",
+ "card_url": "https://world-sales-tram.tai-brandliftasia.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Heartwood A2A Card Check",
+ "card_url": "https://heartwood-a2a-card-check.g7rgjskkw6.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Creatide AI site search",
+ "card_url": "https://creatide.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

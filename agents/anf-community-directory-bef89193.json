@@ -1,0 +1,5 @@
+{
+ "name": "ANF Community directory",
+ "card_url": "https://anf2.eh4.me/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

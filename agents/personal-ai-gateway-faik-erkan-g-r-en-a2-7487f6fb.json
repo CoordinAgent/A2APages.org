@@ -1,0 +1,5 @@
+{
+ "name": "Personal AI Gateway — Faik Erkan Gürşen (A2AFEG)",
+ "card_url": "https://a2afeg-82e79d8406ec.herokuapp.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
