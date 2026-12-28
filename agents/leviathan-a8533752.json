@@ -1,0 +1,5 @@
+{
+ "name": "Leviathan",
+ "card_url": "https://a450833e595de8bf54213c80d4b3f975.cloudish.app/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

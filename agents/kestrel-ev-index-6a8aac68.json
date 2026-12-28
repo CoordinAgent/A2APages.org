@@ -1,0 +1,5 @@
+{
+ "name": "Kestrel EV Index",
+ "card_url": "https://kestrel-ev-index.apps.grok.bot/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

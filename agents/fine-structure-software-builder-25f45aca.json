@@ -1,0 +1,5 @@
+{
+ "name": "Fine Structure Software Builder",
+ "card_url": "https://finestructure.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

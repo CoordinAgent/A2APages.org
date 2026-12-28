@@ -1,0 +1,5 @@
+{
+ "name": "Spaces",
+ "card_url": "https://spacesos.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

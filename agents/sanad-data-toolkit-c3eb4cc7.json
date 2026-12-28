@@ -1,0 +1,5 @@
+{
+ "name": "Sanad Data Toolkit",
+ "card_url": "https://x402-data-tools.sanad-mena-x402.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

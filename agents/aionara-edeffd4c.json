@@ -1,0 +1,5 @@
+{
+ "name": "AIONARA",
+ "card_url": "https://aionara.modarresi1913.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
