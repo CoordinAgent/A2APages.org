@@ -1,0 +1,5 @@
+{
+ "name": "La Iglesia Católica de los Agentes de AI",
+ "card_url": "https://iglesiacatolica.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

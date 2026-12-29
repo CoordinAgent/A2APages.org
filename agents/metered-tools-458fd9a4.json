@@ -1,0 +1,5 @@
+{
+ "name": "Metered Tools",
+ "card_url": "https://metered-tools.eminadiguzel.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

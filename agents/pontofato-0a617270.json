@@ -1,0 +1,5 @@
+{
+ "name": "PontoFato",
+ "card_url": "https://pontofato.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
