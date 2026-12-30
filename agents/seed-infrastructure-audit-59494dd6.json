@@ -1,0 +1,5 @@
+{
+ "name": "Seed Infrastructure Audit",
+ "card_url": "https://seed-infra-audit-mcp.seed-ai-agent.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

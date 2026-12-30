@@ -1,0 +1,5 @@
+{
+ "name": "Seed Web3 Risk Audit",
+ "card_url": "https://seed-web3-risk-mcp.seed-ai-agent.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

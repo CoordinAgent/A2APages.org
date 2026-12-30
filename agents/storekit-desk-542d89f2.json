@@ -1,0 +1,5 @@
+{
+ "name": "Storekit Desk",
+ "card_url": "https://agentdesk.worker.beacon.host/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

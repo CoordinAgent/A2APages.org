@@ -1,0 +1,5 @@
+{
+ "name": "Eloi Gerard",
+ "card_url": "https://eloi-a2a.citylayertours-site.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
