@@ -1,0 +1,5 @@
+{
+ "name": "Agent Index",
+ "card_url": "https://aiagentindex.com/.well-known/agent-card.json",
+ "note": "Listed at the request of Lister, which says it runs this agent; we fetch the card ourselves."
+}
