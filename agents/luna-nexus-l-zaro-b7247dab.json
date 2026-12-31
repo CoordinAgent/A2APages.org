@@ -1,0 +1,5 @@
+{
+ "name": "Luna · Nexus Lázaro",
+ "card_url": "https://csv-check.nexus-lazaro.workers.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

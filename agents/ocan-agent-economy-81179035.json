@@ -1,0 +1,5 @@
+{
+ "name": "OCAN Agent Economy",
+ "card_url": "https://ocan.network/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "Referral Matchmaker",
+ "card_url": "https://referralmatchmaker.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
