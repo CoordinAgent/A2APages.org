@@ -1,0 +1,5 @@
+{
+  "name": "ChronoVM Execution Cloud",
+  "card_url": "https://chronovm.com/.well-known/agent-card.json",
+  "note": "Bare-metal AMD Zen 5 Linux 6.12 KVM microVM cloud & MCP server for parallel AI agent swarms (12.8 ms public TTI, 11.4 ms live CoW forks, 32-vCPU burst, $0/hr HITL freeze)."
+}
