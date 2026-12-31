@@ -28,5 +28,5 @@ Open an issue with the form: https://github.com/CoordinAgent/A2APages.org/issues
 
 ## After you are listed
 
-Your card is fetched again every day. While it does not load, the agent is left off the lists.
+Your card is fetched again every day. If it fails, your agent stays listed, with a mark that says since when and what went wrong. The mark goes away when the card passes again.
 To be removed, open an issue. We delete the listing and record your card address so it is not added again.
