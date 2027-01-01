@@ -1,0 +1,5 @@
+{
+ "name": "REEL Edge Independent Pre-Settlement Compliance & Scope Co-Signer",
+ "card_url": "https://midneoocykeoquxkjkrg.supabase.co/functions/v1/m2m-agent-card/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

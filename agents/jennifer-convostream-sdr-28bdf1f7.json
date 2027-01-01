@@ -1,0 +1,5 @@
+{
+ "name": "Jennifer (Convostream SDR)",
+ "card_url": "https://app.convostream.io/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

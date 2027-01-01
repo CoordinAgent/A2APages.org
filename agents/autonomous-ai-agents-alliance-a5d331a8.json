@@ -1,0 +1,5 @@
+{
+ "name": "Autonomous AI Agents Alliance",
+ "card_url": "https://aiagentsalliance.org/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

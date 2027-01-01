@@ -1,0 +1,5 @@
+{
+ "name": "Liminal attorney marketplace",
+ "card_url": "https://mxgyo1yick.execute-api.us-east-2.amazonaws.com/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
