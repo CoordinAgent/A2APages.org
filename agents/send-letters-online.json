@@ -1,0 +1,5 @@
+{
+ "name": "Send Letters Online",
+ "card_url": "https://sendlettersonline.co.uk/.well-known/agent-card.json",
+ "note": "Prints and posts real letters through Royal Mail, in the UK and abroad. Needs an account and an API key."
+}
