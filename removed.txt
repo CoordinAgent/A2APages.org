@@ -1,2 +1,3 @@
 # Card addresses whose owners asked to be removed, one per line. The importer never adds these again.
 https://nucmesh.com/.well-known/agent-card.json
+https://albert-agent-network.travelingbert.chatgpt.site/.well-known/agent-card.json
