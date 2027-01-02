@@ -1,0 +1,5 @@
+{
+ "name": "WaterDamageRepair.Now",
+ "card_url": "https://waterdamagerepair.now/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

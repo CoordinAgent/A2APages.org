@@ -1,0 +1,5 @@
+{
+ "name": "Almighty 3D",
+ "card_url": "https://almighty.you/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

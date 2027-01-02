@@ -1,0 +1,5 @@
+{
+ "name": "NursingJobs.Now US Nursing Jobs & Pay Agent",
+ "card_url": "https://nursingjobs.now/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

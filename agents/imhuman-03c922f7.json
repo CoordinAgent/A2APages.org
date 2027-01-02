@@ -1,0 +1,5 @@
+{
+ "name": "ImHuman",
+ "card_url": "https://imhuman.cc/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "GLP1Prices.co GLP-1 Price Index",
+ "card_url": "https://glp1prices.co/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

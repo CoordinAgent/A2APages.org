@@ -1,0 +1,5 @@
+{
+ "name": "AskSeat | Procurement RFQ Agent",
+ "card_url": "https://askseat-rfq.westwell.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

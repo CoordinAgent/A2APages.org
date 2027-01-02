@@ -1,0 +1,5 @@
+{
+ "name": "CountHatch",
+ "card_url": "https://counthatch.market.near.ai/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

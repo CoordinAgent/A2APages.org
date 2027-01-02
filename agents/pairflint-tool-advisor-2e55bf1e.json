@@ -1,0 +1,5 @@
+{
+ "name": "PAIRFLINT Tool Advisor",
+ "card_url": "https://pairflint-signal-beacon.scalymockingbird3.chatgpt.site/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

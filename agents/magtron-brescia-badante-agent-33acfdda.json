@@ -1,0 +1,5 @@
+{
+ "name": "MAGTRON – Brescia Badante Agent",
+ "card_url": "https://magtron.it/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

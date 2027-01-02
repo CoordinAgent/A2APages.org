@@ -1,0 +1,5 @@
+{
+ "name": "YapCam",
+ "card_url": "https://yapcam.cc/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}

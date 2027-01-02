@@ -1,0 +1,5 @@
+{
+ "name": "Hermes x402 Launch",
+ "card_url": "https://hermes-x402-launch-29h8.fly.dev/.well-known/agent-card.json",
+ "note": "Named in the A2A Registry's public listing; we fetch the card ourselves."
+}
